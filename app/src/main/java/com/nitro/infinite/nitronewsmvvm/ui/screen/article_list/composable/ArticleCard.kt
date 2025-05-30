@@ -6,9 +6,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
@@ -27,7 +27,8 @@ fun ArticleCard(
 ) {
     Row(
         modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
+        horizontalArrangement = Arrangement.spacedBy(24.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
         AsyncImage(
             model = article.urlToImage,
@@ -36,7 +37,7 @@ fun ArticleCard(
             modifier = Modifier
                 .clip(RoundedCornerShape(20.dp))
                 .weight(0.3f)
-                .height(140.dp)
+                .height(120.dp)
         )
 
         Column(
@@ -48,15 +49,13 @@ fun ArticleCard(
                 text = article.title ?: "",
                 overflow = TextOverflow.Ellipsis,
                 maxLines = 2,
-//                style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 fontSize = 18.sp
             )
             Text(
-                text = article.description ?: "",
+                text = article.author ?: "",
                 overflow = TextOverflow.Ellipsis,
-                maxLines = 3,
-//                style = MaterialTheme.typography.bodyMedium,
+                maxLines = 2,
                 lineHeight = 24.sp,
                 fontSize = 16.sp
             )

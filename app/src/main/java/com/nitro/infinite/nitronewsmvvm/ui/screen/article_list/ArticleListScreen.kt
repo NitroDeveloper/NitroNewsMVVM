@@ -27,7 +27,7 @@ fun ArticleListScreen(
                 .padding(horizontal = 20.dp)
         ) {
             LazyColumn(
-                verticalArrangement = Arrangement.spacedBy(16.dp),
+                verticalArrangement = Arrangement.spacedBy(24.dp),
             ) {
                 items(state.filteredArticles.ifEmpty { state.articles }) { article ->
                     ArticleCard(
