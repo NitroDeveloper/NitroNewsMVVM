@@ -1,7 +1,13 @@
 package com.nitro.infinite.nitronewsmvvm.data.di
 
+import android.app.Application
+import androidx.room.Room
+import com.nitro.infinite.nitronewsmvvm.data.local.NewsDao
+import com.nitro.infinite.nitronewsmvvm.data.local.NewsDatabase
+import com.nitro.infinite.nitronewsmvvm.data.local.NewsTypeConvertor
 import com.nitro.infinite.nitronewsmvvm.data.repository.ApiRepositoryImpl
 import com.nitro.infinite.nitronewsmvvm.domain.repository.ApiRepository
+import com.nitro.infinite.nitronewsmvvm.presentation.util.Constants.DATABASE_NAME
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -36,10 +42,36 @@ object AppModule {
                     }
                 )
             }
+
+//            install(HttpTimeout) {
+//                connectTimeoutMillis = 15_000  // 15 seconds
+//                requestTimeoutMillis = 30_000  // 30 seconds
+//                socketTimeoutMillis = 30_000   // 30 seconds
+//            }
         }
 
     @Provides
     @Singleton
     fun provideApiRepository(httpClient: HttpClient): ApiRepository =
         ApiRepositoryImpl(httpClient = httpClient)
+
+    @Provides
+    @Singleton
+    fun provideNewsDatabase(
+        application: Application
+    ): NewsDatabase {
+        return Room.databaseBuilder(
+            context = application,
+            klass = NewsDatabase::class.java,
+            name = DATABASE_NAME
+        ).addTypeConverter(NewsTypeConvertor())
+            .fallbackToDestructiveMigration()
+            .build()
+    }
+
+    @Provides
+    @Singleton
+    fun provideNewsDao(
+        newsDatabase: NewsDatabase
+    ): NewsDao = newsDatabase.newsDao
 }

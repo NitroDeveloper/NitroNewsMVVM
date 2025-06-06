@@ -1,4 +1,4 @@
-package com.nitro.infinite.nitronewsmvvm.ui.screen.article_detail.composable
+package com.nitro.infinite.nitronewsmvvm.presentation.screen.article_detail.composable
 
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.clickable
@@ -13,16 +13,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.nitro.infinite.nitronewsmvvm.domain.model.ArticleModel
+import com.nitro.infinite.nitronewsmvvm.domain.model.Article
 
 @Composable
 fun ArticleHeader(
-    article: ArticleModel,
+    article: Article,
     modifier: Modifier = Modifier
 ) {
 
@@ -40,7 +41,14 @@ fun ArticleHeader(
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
         )
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(6.dp))
+        Text(
+            text = article.author?.let { "Author: $it" } ?: "",
+            overflow = TextOverflow.Ellipsis,
+            maxLines = 1,
+            style = MaterialTheme.typography.titleSmall,
+        )
+        Spacer(modifier = Modifier.height(16.dp))
         Text(
             text = article.description ?: "",
             overflow = TextOverflow.Ellipsis,
@@ -49,7 +57,6 @@ fun ArticleHeader(
             lineHeight = 22.sp,
             modifier = Modifier.animateContentSize()
         )
-
         Spacer(modifier = Modifier.height(12.dp))
         Text(
             text = if (isExpanded) "Show less" else "Show more",
@@ -60,6 +67,14 @@ fun ArticleHeader(
                 .clickable {
                     isExpanded = !isExpanded
                 }
+        )
+        Spacer(modifier = Modifier.height(12.dp))
+        Text(
+            text = article.publishedAt ?: "",
+            overflow = TextOverflow.Ellipsis,
+            maxLines = 1,
+            style = MaterialTheme.typography.titleSmall,
+            modifier = Modifier.align(Alignment.End)
         )
     }
 

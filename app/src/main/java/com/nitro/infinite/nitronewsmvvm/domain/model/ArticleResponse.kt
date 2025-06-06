@@ -5,9 +5,9 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class ArticleResponseModel(
+data class ArticleResponse(
     @SerialName("articles")
-    val articles: List<ArticleModel> = listOf(),
+    val articles: List<Article> = listOf(),
     @SerialName("status")
     val status: String? = "",
     @SerialName("totalResults")

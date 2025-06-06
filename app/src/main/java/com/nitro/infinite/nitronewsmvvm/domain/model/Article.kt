@@ -1,11 +1,17 @@
 package com.nitro.infinite.nitronewsmvvm.domain.model
 
 
+import android.os.Parcelable
+import androidx.room.Entity
+import androidx.room.PrimaryKey
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.parcelize.Parcelize
 
+@Parcelize
+@Entity
 @Serializable
-data class ArticleModel(
+data class Article(
     @SerialName("author")
     val author: String? = "",
     @SerialName("content")
@@ -15,11 +21,12 @@ data class ArticleModel(
     @SerialName("publishedAt")
     val publishedAt: String? = "",
     @SerialName("source")
-    val source: SourceModel? = SourceModel(),
+    val source: Source? = Source(),
     @SerialName("title")
     val title: String? = "",
+    @PrimaryKey
     @SerialName("url")
-    val url: String? = "",
+    val url: String,
     @SerialName("urlToImage")
     val urlToImage: String? = ""
-)
+) : Parcelable

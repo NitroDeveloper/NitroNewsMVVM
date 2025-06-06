@@ -1,4 +1,4 @@
-package com.nitro.infinite.nitronewsmvvm.ui.theme
+package com.nitro.infinite.nitronewsmvvm.presentation.theme
 
 import androidx.compose.ui.graphics.Color
 

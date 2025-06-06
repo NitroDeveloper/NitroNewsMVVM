@@ -1,4 +1,4 @@
-package com.nitro.infinite.nitronewsmvvm.ui.screen.article_list.composable
+package com.nitro.infinite.nitronewsmvvm.presentation.screen.article_list.composable
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -12,17 +12,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
-import com.nitro.infinite.nitronewsmvvm.domain.model.ArticleModel
+import coil3.request.ImageRequest
+import coil3.request.crossfade
+import com.nitro.infinite.nitronewsmvvm.domain.model.Article
 
 
 @Composable
 fun ArticleCard(
-    article: ArticleModel,
+    article: Article,
     modifier: Modifier = Modifier
 ) {
     Row(
@@ -31,7 +34,11 @@ fun ArticleCard(
         verticalAlignment = Alignment.CenterVertically
     ) {
         AsyncImage(
-            model = article.urlToImage,
+            model = ImageRequest.Builder(LocalContext.current)
+                .data(article.urlToImage)
+                .crossfade(true)
+                .size(300)
+                .build(),
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier

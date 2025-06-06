@@ -1,4 +1,4 @@
-package com.nitro.infinite.nitronewsmvvm.ui.screen.article_detail
+package com.nitro.infinite.nitronewsmvvm.presentation.screen.article_detail
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -10,12 +10,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import com.nitro.infinite.nitronewsmvvm.domain.model.ArticleModel
-import com.nitro.infinite.nitronewsmvvm.ui.screen.article_detail.composable.ArticleHeader
+import com.nitro.infinite.nitronewsmvvm.domain.model.Article
+import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_detail.composable.ArticleHeader
 
 @Composable
 fun ArticleDetailsScreen(
-    article: ArticleModel
+    article: Article
 ) {
     Scaffold { innerPadding ->
         LazyColumn(
