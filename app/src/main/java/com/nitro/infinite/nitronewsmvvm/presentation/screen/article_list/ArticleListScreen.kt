@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import com.nitro.infinite.nitronewsmvvm.domain.model.Article
 import com.nitro.infinite.nitronewsmvvm.presentation.common.UiState
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_list.composable.ArticleCard
+import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_list.composable.ArticleList
 import com.nitro.infinite.nitronewsmvvm.presentation.util.clearFocusOnTapOrScroll
 
 @Composable
@@ -50,6 +51,7 @@ fun ArticleListScreen(
             Scaffold(
                 modifier = Modifier.clearFocusOnTapOrScroll()
             ) { innerPadding ->
+
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
@@ -60,6 +62,7 @@ fun ArticleListScreen(
                             .fillMaxSize()
                             .padding(horizontal = 20.dp)
                     ) {
+
                         OutlinedTextField(
                             value = state.searchText,
                             onValueChange = onValueChange,
@@ -78,20 +81,12 @@ fun ArticleListScreen(
                                 .padding(vertical = 20.dp)
                         )
 
-                        LazyColumn(
-                            verticalArrangement = Arrangement.spacedBy(24.dp),
-                        ) {
-                            items(state.filteredArticles.ifEmpty { state.articles }) { article ->
-                                ArticleCard(
-                                    article = article,
-                                    modifier = Modifier
-                                        .animateItem()
-                                        .clickable {
-                                            article.let(navigate)
-                                        }
-                                )
+                        ArticleList(
+                            articles = state.filteredArticles.ifEmpty { state.articles },
+                            onClick = { article ->
+                                navigate(article)
                             }
-                        }
+                        )
                     }
                 }
             }

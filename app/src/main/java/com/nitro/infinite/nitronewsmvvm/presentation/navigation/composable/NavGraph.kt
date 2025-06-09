@@ -5,11 +5,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -23,14 +22,19 @@ import com.nitro.infinite.nitronewsmvvm.domain.model.Article
 import com.nitro.infinite.nitronewsmvvm.presentation.navigation.Route
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_bookmark.BookmarkScreen
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_bookmark.BookmarkViewModel
-import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_detail.ArticleDetailsScreen
+import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_details.ArticleDetailsScreen
+import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_details.DetailsViewModel
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_list.ArticleListScreen
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_list.ArticleListViewModel
+import com.nitro.infinite.nitronewsmvvm.presentation.util.UIEffectHandler
+import kotlinx.coroutines.flow.merge
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NavGraph() {
+    val navController = rememberNavController()
 
+    //// BottomNavigation
     val bottomNavigationItems = remember {
         listOf(
             BottomNavigationItem(icon = R.drawable.ic_home, text = "Home"),
@@ -38,21 +42,43 @@ fun NavGraph() {
         )
     }
 
-    val navController = rememberNavController()
-    val backStackState = navController.currentBackStackEntryAsState().value
-    var selectedItem by rememberSaveable {
-        mutableIntStateOf(0)
-    }
-    selectedItem = when (backStackState?.destination?.route) {
-        Route.HomeScreen.route -> 0
-        Route.BookmarkScreen.route -> 1
-        else -> 0
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = backStackEntry?.destination?.route
+
+    val selectedItem by remember(currentRoute) {
+        derivedStateOf {
+            when (currentRoute) {
+                Route.HomeScreen.route -> 0
+                Route.BookmarkScreen.route -> 1
+                else -> 0
+            }
+        }
     }
 
-    val isBottomBarVisible = remember(key1 = backStackState) {
-        backStackState?.destination?.route == Route.HomeScreen.route ||
-                backStackState?.destination?.route == Route.BookmarkScreen.route
+    val isBottomBarVisible by remember(currentRoute) {
+        derivedStateOf {
+            currentRoute in listOf(
+                Route.HomeScreen.route,
+                Route.BookmarkScreen.route
+            )
+        }
     }
+    //// BottomNavigation
+
+    //// ViewModel & UIEffectHandler
+    val homeViewModel = hiltViewModel<ArticleListViewModel>()
+    val detailsViewModel = hiltViewModel<DetailsViewModel>()
+    val bookmarkViewModel = hiltViewModel<BookmarkViewModel>()
+
+    val mergedEffect = remember(homeViewModel, detailsViewModel, bookmarkViewModel) {
+        merge(
+            homeViewModel.sideEffect,
+            detailsViewModel.sideEffect,
+            bookmarkViewModel.sideEffect
+        )
+    }
+    UIEffectHandler(effectFlow = mergedEffect)
+    //// ViewModel & UIEffectHandler
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -77,17 +103,16 @@ fun NavGraph() {
                 )
             }
         }) {
-        val bottomPadding = it.calculateBottomPadding()
 
         NavHost(
             navController = navController,
             startDestination = Route.HomeScreen.route,
-            modifier = Modifier.padding(bottom = bottomPadding)
+            modifier = Modifier.padding(
+                bottom = it.calculateBottomPadding()
+            )
         ) {
             composable(route = Route.HomeScreen.route) {
-
-                val viewModel = hiltViewModel<ArticleListViewModel>()
-                val state by viewModel.state.collectAsStateWithLifecycle()
+                val state by homeViewModel.state.collectAsStateWithLifecycle()
 
                 ArticleListScreen(
                     state = state,
@@ -97,20 +122,29 @@ fun NavGraph() {
                             article = article
                         )
                     },
-                    onValueChange = viewModel::onSearchTextChange,
-                    onRefreshData = viewModel::onRefreshData
+                    onValueChange = homeViewModel::onSearchTextChange,
+                    onRefreshData = homeViewModel::onRefreshData
                 )
             }
             composable(route = Route.DetailsScreen.route) {
                 navController.previousBackStackEntry?.savedStateHandle?.get<Article?>("article")
                     ?.let { article ->
-                        ArticleDetailsScreen(article = article)
-                    }
+                        val state by detailsViewModel.state.collectAsStateWithLifecycle()
 
+                        LaunchedEffect(article) {
+                            detailsViewModel.checkIfBookmarked(article.url)
+                        }
+
+                        ArticleDetailsScreen(
+                            state = state,
+                            article = article,
+                            navigateUp = { navController.navigateUp() },
+                            event = detailsViewModel::onEvent,
+                        )
+                    }
             }
             composable(route = Route.BookmarkScreen.route) {
-                val viewModel = hiltViewModel<BookmarkViewModel>()
-                val state by viewModel.state.collectAsStateWithLifecycle()
+                val state by bookmarkViewModel.state.collectAsStateWithLifecycle()
 
                 BookmarkScreen(
                     state = state,
@@ -140,7 +174,5 @@ private fun navigateToTab(navController: NavController, route: String) {
 
 private fun navigateToDetails(navController: NavController, article: Article) {
     navController.currentBackStackEntry?.savedStateHandle?.set("article", article)
-    navController.navigate(
-        route = Route.DetailsScreen.route
-    )
+    navController.navigate(route = Route.DetailsScreen.route)
 }

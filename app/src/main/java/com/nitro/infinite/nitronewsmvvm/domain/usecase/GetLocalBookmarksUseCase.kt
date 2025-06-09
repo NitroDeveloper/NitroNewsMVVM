@@ -6,10 +6,10 @@ import com.nitro.infinite.nitronewsmvvm.domain.model.Article
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 
-class GetLocalBookmark @Inject constructor(
+class GetLocalBookmarksUseCase @Inject constructor(
     private val newsDao: NewsDao
 ) {
     operator fun invoke(): Flow<List<Article>> {
-        return newsDao.getArticles()
+        return newsDao.getBookmarks()
     }
 }
