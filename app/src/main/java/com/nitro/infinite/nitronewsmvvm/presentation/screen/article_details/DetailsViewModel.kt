@@ -1,6 +1,5 @@
 package com.nitro.infinite.nitronewsmvvm.presentation.screen.article_details
 
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nitro.infinite.nitronewsmvvm.domain.model.Article
@@ -30,7 +29,7 @@ class DetailsViewModel @Inject constructor(
     private val _sideEffect = MutableSharedFlow<UIComponent>()
     val sideEffect = _sideEffect.asSharedFlow()
 
-     fun checkIfBookmarked(url: String) {
+    fun checkIfBookmarked(url: String) {
         viewModelScope.launch {
             val article = getLocalBookmarkByIdUseCase(url)
             _state.update { it.copy(isBookmarked = article != null) }
