@@ -10,5 +10,6 @@
     <color name="yellowDark">#FFA000</color>
 
     <color name="body">#4E4B66</color>
+    <color name="shimmer">#DCDCDC</color>
 
 </resources>
