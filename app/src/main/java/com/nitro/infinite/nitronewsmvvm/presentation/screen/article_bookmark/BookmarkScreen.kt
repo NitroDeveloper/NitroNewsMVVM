@@ -48,7 +48,7 @@ fun BookmarkScreen(
                         style = MaterialTheme.typography.headlineLarge,
                         fontWeight = FontWeight.Bold,
                     )
-                    Spacer(modifier = Modifier.height(36.dp))
+                    Spacer(modifier = Modifier.height(32.dp))
 
                     if (state.articles.isNotEmpty()) {
                         ArticleList(

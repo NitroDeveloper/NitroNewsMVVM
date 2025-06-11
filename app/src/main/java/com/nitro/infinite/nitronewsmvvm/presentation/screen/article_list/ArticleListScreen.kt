@@ -12,10 +12,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
@@ -27,7 +30,9 @@ import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_list.composa
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.common.ArticleCardShimmer
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.common.SearchShimmer
 import com.nitro.infinite.nitronewsmvvm.presentation.util.clearFocusOnTapOrScroll
+import kotlinx.coroutines.launch
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ArticleListScreen(
     state: ArticleListState,
@@ -42,37 +47,51 @@ fun ArticleListScreen(
         }
 
         is UiState.Success -> {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(horizontal = 20.dp)
-                    .padding(top = 20.dp)
-                    .clearFocusOnTapOrScroll()
-            ) {
-                OutlinedTextField(
-                    value = state.searchText,
-                    onValueChange = onValueChange,
-                    placeholder = {
-                        Text(text = "Search for title")
-                    },
-                    leadingIcon = {
-                        Icon(
-                            imageVector = Icons.Rounded.Search,
-                            contentDescription = null
-                        )
-                    },
-                    shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 20.dp)
-                )
+            val isRefreshing = state.isRefreshing
+            val coroutineScope = rememberCoroutineScope()
 
-                ArticleList(
-                    articles = state.filteredArticles.ifEmpty { state.articles },
-                    onClick = { article ->
-                        navigate(article)
+            PullToRefreshBox(
+                isRefreshing = isRefreshing,
+                onRefresh = {
+                    coroutineScope.launch {
+                        onRefreshData()
                     }
-                )
+                },
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.TopCenter,
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(horizontal = 20.dp)
+                        .padding(top = 20.dp)
+                        .clearFocusOnTapOrScroll()
+                ) {
+                    OutlinedTextField(
+                        value = state.searchText,
+                        onValueChange = onValueChange,
+                        placeholder = {
+                            Text(text = "Search for title")
+                        },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Rounded.Search,
+                                contentDescription = null
+                            )
+                        },
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 20.dp)
+                    )
+
+                    ArticleList(
+                        articles = state.filteredArticles.ifEmpty { state.articles },
+                        onClick = { article ->
+                            navigate(article)
+                        }
+                    )
+                }
             }
         }
 

@@ -6,6 +6,7 @@ import com.nitro.infinite.nitronewsmvvm.presentation.common.UiState
 data class ArticleListState(
     val status: UiState = UiState.Loading,
     val searchText: String = "",
+    val isRefreshing: Boolean = false,
     val articles: List<Article> = emptyList(),
     val filteredArticles: List<Article> = emptyList(),
 )
