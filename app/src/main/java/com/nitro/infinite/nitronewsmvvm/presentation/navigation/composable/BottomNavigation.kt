@@ -2,6 +2,7 @@ package com.nitro.infinite.nitronewsmvvm.presentation.navigation.composable
 
 import android.content.res.Configuration.UI_MODE_NIGHT_YES
 import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -20,10 +21,10 @@ import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.nitro.infinite.nitronewsmvvm.presentation.theme.NitroNewsMVVMTheme
-import com.nitro.infinite.nitronewsmvvm.presentation.Dimens.IconSize
-import com.nitro.infinite.nitronewsmvvm.presentation.Dimens.ExtraSmallPadding2
 import com.nitro.infinite.nitronewsmvvm.R
+import com.nitro.infinite.nitronewsmvvm.presentation.Dimens.ExtraSmallPadding2
+import com.nitro.infinite.nitronewsmvvm.presentation.Dimens.IconSize
+import com.nitro.infinite.nitronewsmvvm.presentation.theme.NitroNewsMVVMTheme
 
 @Composable
 fun BottomNavigation(
@@ -45,10 +46,13 @@ fun BottomNavigation(
                         Icon(
                             painter = painterResource(id = item.icon),
                             contentDescription = null,
-                            modifier =  Modifier.size(IconSize)
+                            modifier = Modifier.size(IconSize)
                         )
-                        Spacer(modifier =  Modifier.height(ExtraSmallPadding2))
-                        Text(text = item.text, style = MaterialTheme.typography.labelSmall)
+                        Spacer(modifier = Modifier.height(ExtraSmallPadding2))
+                        Text(
+                            text = stringResourceAppContext(id = item.text),
+                            style = MaterialTheme.typography.labelSmall
+                        )
                     }
                 },
                 colors = NavigationBarItemDefaults.colors(
@@ -65,7 +69,8 @@ fun BottomNavigation(
 
 data class BottomNavigationItem(
     @DrawableRes val icon: Int,
-    val text: String
+    @StringRes val text: Int,
+    @StringRes val title: Int
 )
 
 @Preview
@@ -75,8 +80,19 @@ fun NewsBottomNavigationPreview() {
     NitroNewsMVVMTheme(dynamicColor = false) {
         BottomNavigation(
             items = listOf(
-                BottomNavigationItem(icon = R.drawable.ic_home, text = "Home"),
-                BottomNavigationItem(icon = R.drawable.ic_bookmark, text = "Bookmark"),
-            ), selectedItem = 0, onItemClick = {})
+                BottomNavigationItem(
+                    icon = R.drawable.ic_home,
+                    text = R.string.menu_home,
+                    title = R.string.app_name
+                ),
+                BottomNavigationItem(
+                    icon = R.drawable.ic_bookmark,
+                    text = R.string.menu_bookmark,
+                    title = R.string.menu_bookmark
+                ),
+            ),
+            selectedItem = 0,
+            onItemClick = {}
+        )
     }
 }

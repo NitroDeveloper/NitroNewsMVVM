@@ -1,15 +1,21 @@
 package com.nitro.infinite.nitronewsmvvm.presentation.navigation.composable
 
+import android.content.Context
+import android.content.res.Configuration
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
@@ -26,8 +32,10 @@ import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_details.Arti
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_details.DetailsViewModel
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_list.ArticleListScreen
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_list.ArticleListViewModel
+import com.nitro.infinite.nitronewsmvvm.presentation.screen.language.LanguageViewModel
 import com.nitro.infinite.nitronewsmvvm.presentation.util.UIEffectHandler
 import kotlinx.coroutines.flow.merge
+import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -35,10 +43,18 @@ fun NavGraph() {
     val navController = rememberNavController()
 
     //// BottomNavigation
-    val bottomNavigationItems = remember {
+    val bottomNavItems = remember {
         listOf(
-            BottomNavigationItem(icon = R.drawable.ic_home, text = "Home"),
-            BottomNavigationItem(icon = R.drawable.ic_bookmark, text = "Bookmark"),
+            BottomNavigationItem(
+                icon = R.drawable.ic_home,
+                text = R.string.menu_home,
+                title = R.string.app_name
+            ),
+            BottomNavigationItem(
+                icon = R.drawable.ic_bookmark,
+                text = R.string.menu_bookmark,
+                title = R.string.menu_bookmark
+            ),
         )
     }
 
@@ -55,7 +71,7 @@ fun NavGraph() {
         }
     }
 
-    val isBottomBarVisible by remember(currentRoute) {
+    val isTopAndBottomBarVisible by remember(currentRoute) {
         derivedStateOf {
             currentRoute in listOf(
                 Route.HomeScreen.route,
@@ -65,10 +81,13 @@ fun NavGraph() {
     }
     //// BottomNavigation
 
+
     //// ViewModel & UIEffectHandler
     val homeViewModel = hiltViewModel<ArticleListViewModel>()
     val detailsViewModel = hiltViewModel<DetailsViewModel>()
     val bookmarkViewModel = hiltViewModel<BookmarkViewModel>()
+    val languageViewModel = hiltViewModel<LanguageViewModel>()
+    val currentLanguage by languageViewModel.language.collectAsStateWithLifecycle()
 
     val mergedEffect = remember(homeViewModel, detailsViewModel, bookmarkViewModel) {
         merge(
@@ -80,83 +99,98 @@ fun NavGraph() {
     UIEffectHandler(effectFlow = mergedEffect)
     //// ViewModel & UIEffectHandler
 
-    Scaffold(
-        modifier = Modifier.fillMaxSize(),
-        bottomBar = {
-            if (isBottomBarVisible) {
-                BottomNavigation(
-                    items = bottomNavigationItems,
-                    selectedItem = selectedItem,
-                    onItemClick = { index ->
-                        when (index) {
-                            0 -> navigateToTab(
-                                navController = navController,
-                                route = Route.HomeScreen.route
-                            )
+    val context = LocalContext.current
 
-                            1 -> navigateToTab(
-                                navController = navController,
-                                route = Route.BookmarkScreen.route
-                            )
-                        }
-                    }
-                )
-            }
-        }) {
+    val updatedContext = remember(currentLanguage) {
+        setLocale(context, currentLanguage.code)
+    }
 
-        NavHost(
-            navController = navController,
-            startDestination = Route.HomeScreen.route,
-            modifier = Modifier.padding(
-                bottom = it.calculateBottomPadding()
-            )
-        ) {
-            composable(route = Route.HomeScreen.route) {
-                val state by homeViewModel.state.collectAsStateWithLifecycle()
+    CompositionLocalProvider(LocalAppContext provides updatedContext) {
+        Scaffold(
+            modifier = Modifier.fillMaxSize(),
+            topBar = { ->
+                if (isTopAndBottomBarVisible) {
+                    CustomTopAppBar(
+                        bottomNavItems[selectedItem].title,
+                        currentLanguage = currentLanguage,
+                        onLanguageEvent = languageViewModel::setLanguage
+                    )
+                }
+            },
+            content = { paddingValues ->
+                NavHost(
+                    navController = navController,
+                    startDestination = Route.HomeScreen.route,
+                    modifier = Modifier.padding(paddingValues)
+                ) {
+                    composable(route = Route.HomeScreen.route) {
+                        val state by homeViewModel.state.collectAsStateWithLifecycle()
 
-                ArticleListScreen(
-                    state = state,
-                    navigate = { article ->
-                        navigateToDetails(
-                            navController = navController,
-                            article = article
-                        )
-                    },
-                    onValueChange = homeViewModel::onSearchTextChange,
-                    onRefreshData = homeViewModel::onRefreshData
-                )
-            }
-            composable(route = Route.DetailsScreen.route) {
-                navController.previousBackStackEntry?.savedStateHandle?.get<Article?>("article")
-                    ?.let { article ->
-                        val state by detailsViewModel.state.collectAsStateWithLifecycle()
-
-                        LaunchedEffect(article) {
-                            detailsViewModel.checkIfBookmarked(article.url)
-                        }
-
-                        ArticleDetailsScreen(
+                        ArticleListScreen(
                             state = state,
-                            article = article,
-                            navigateUp = { navController.navigateUp() },
-                            event = detailsViewModel::onEvent,
+                            navigate = { article ->
+                                navigateToDetails(
+                                    navController = navController,
+                                    article = article
+                                )
+                            },
+                            onValueChange = homeViewModel::onSearchTextChange,
+                            onRefreshData = homeViewModel::onRefreshData,
                         )
                     }
-            }
-            composable(route = Route.BookmarkScreen.route) {
-                val state by bookmarkViewModel.state.collectAsStateWithLifecycle()
+                    composable(route = Route.DetailsScreen.route) {
+                        navController.previousBackStackEntry?.savedStateHandle?.get<Article?>("article")
+                            ?.let { article ->
+                                val state by detailsViewModel.state.collectAsStateWithLifecycle()
 
-                BookmarkScreen(
-                    state = state,
-                    navigate = { article ->
-                        navigateToDetails(
-                            navController = navController,
-                            article = article
+                                LaunchedEffect(article) {
+                                    detailsViewModel.checkIfBookmarked(article.url)
+                                }
+
+                                ArticleDetailsScreen(
+                                    state = state,
+                                    article = article,
+                                    navigateUp = { navController.navigateUp() },
+                                    event = detailsViewModel::onEvent,
+                                )
+                            }
+                    }
+                    composable(route = Route.BookmarkScreen.route) {
+                        val state by bookmarkViewModel.state.collectAsStateWithLifecycle()
+
+                        BookmarkScreen(
+                            state = state,
+                            navigate = { article ->
+                                navigateToDetails(
+                                    navController = navController,
+                                    article = article
+                                )
+                            },
                         )
-                    },
-                )
-            }
-        }
+                    }
+                }
+            },
+            bottomBar = {
+                if (isTopAndBottomBarVisible) {
+                    BottomNavigation(
+                        items = bottomNavItems,
+                        selectedItem = selectedItem,
+                        onItemClick = { index ->
+                            when (index) {
+                                0 -> navigateToTab(
+                                    navController = navController,
+                                    route = Route.HomeScreen.route
+                                )
+
+                                1 -> navigateToTab(
+                                    navController = navController,
+                                    route = Route.BookmarkScreen.route
+                                )
+                            }
+                        }
+                    )
+                }
+            })
     }
 }
 
@@ -175,4 +209,22 @@ private fun navigateToTab(navController: NavController, route: String) {
 private fun navigateToDetails(navController: NavController, article: Article) {
     navController.currentBackStackEntry?.savedStateHandle?.set("article", article)
     navController.navigate(route = Route.DetailsScreen.route)
+}
+
+fun setLocale(context: Context, language: String): Context {
+    val locale = Locale(language)
+    Locale.setDefault(locale)
+    val config = Configuration(context.resources.configuration)
+    config.setLocale(locale)
+    return context.createConfigurationContext(config)
+}
+
+val LocalAppContext = staticCompositionLocalOf<Context> { error("No context") }
+
+@Composable
+fun stringResourceAppContext(@StringRes id: Int): String {
+    val context = LocalAppContext.current
+    return remember(id, context) {
+        context.getString(id)
+    }
 }

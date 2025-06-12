@@ -1,3 +1,7 @@
 <resources>
-    <string name="app_name">Nitro News MVVM</string>
+    <string name="app_name">Nitro Top News</string>
+    <string name="menu_home">Home</string>
+    <string name="menu_bookmark">Bookmark</string>
+    <string name="select_language">Select Language</string>
+    <string name="search_for_title">Search for title</string>
 </resources>

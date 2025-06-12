@@ -27,11 +27,8 @@ fun ArticleDetailsScreen(
     event: (DetailsEvent) -> Unit,
 ) {
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .statusBarsPadding()
+        modifier = Modifier.fillMaxSize()
     ) {
-
         ArticleTopBar(
             isBookmarked = state.isBookmarked,
             onBackClick = navigateUp,

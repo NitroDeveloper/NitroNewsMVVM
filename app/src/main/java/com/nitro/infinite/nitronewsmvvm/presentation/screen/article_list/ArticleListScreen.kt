@@ -24,8 +24,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.nitro.infinite.nitronewsmvvm.R
 import com.nitro.infinite.nitronewsmvvm.domain.model.Article
 import com.nitro.infinite.nitronewsmvvm.presentation.common.UiState
+import com.nitro.infinite.nitronewsmvvm.presentation.navigation.composable.stringResourceAppContext
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_list.composable.ArticleList
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.common.ArticleCardShimmer
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.common.SearchShimmer
@@ -64,14 +66,14 @@ fun ArticleListScreen(
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(horizontal = 20.dp)
-                        .padding(top = 20.dp)
                         .clearFocusOnTapOrScroll()
                 ) {
+
                     OutlinedTextField(
                         value = state.searchText,
                         onValueChange = onValueChange,
                         placeholder = {
-                            Text(text = "Search for title")
+                            Text(text = stringResourceAppContext(R.string.search_for_title))
                         },
                         leadingIcon = {
                             Icon(
@@ -80,10 +82,10 @@ fun ArticleListScreen(
                             )
                         },
                         shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 20.dp)
+                        modifier = Modifier.fillMaxWidth()
                     )
+
+                    Spacer(modifier = Modifier.height(16.dp))
 
                     ArticleList(
                         articles = state.filteredArticles.ifEmpty { state.articles },
@@ -119,10 +121,11 @@ fun ArticleListScreen(
     }
 }
 
+
 @Composable
 fun ShimmerEffect() {
     Column(
-        modifier = Modifier.padding(horizontal = 24.dp, vertical = 42.dp),
+        modifier = Modifier.padding(horizontal = 24.dp, vertical = 0.dp),
         verticalArrangement = Arrangement.spacedBy(24.dp)
     ) {
         SearchShimmer()

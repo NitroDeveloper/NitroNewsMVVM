@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">ไนโตรข่าวเด่น</string>
+    <string name="menu_home">หน้าหลัก</string>
+    <string name="menu_bookmark">รายการโปรด</string>
+    <string name="select_language">เลือกภาษา</string>
+    <string name="search_for_title">ค้นหาชื่อเรื่อง</string>
 
 </resources>

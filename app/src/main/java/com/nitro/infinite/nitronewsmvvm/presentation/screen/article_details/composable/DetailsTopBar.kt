@@ -1,6 +1,7 @@
 package com.nitro.infinite.nitronewsmvvm.presentation.screen.article_details.composable
 
 import android.content.res.Configuration.UI_MODE_NIGHT_YES
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Share
@@ -30,6 +31,7 @@ fun ArticleTopBar(
 
     TopAppBar(
         modifier = Modifier.fillMaxWidth(),
+        windowInsets = WindowInsets(0), //remove padding status bar
         colors = TopAppBarDefaults.mediumTopAppBarColors(
             containerColor = Color.Transparent,
             actionIconContentColor = colorResource(id = R.color.body),
