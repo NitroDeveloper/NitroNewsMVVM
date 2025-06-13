@@ -27,7 +27,7 @@ import androidx.compose.ui.unit.dp
 import com.nitro.infinite.nitronewsmvvm.R
 import com.nitro.infinite.nitronewsmvvm.domain.model.Article
 import com.nitro.infinite.nitronewsmvvm.presentation.common.UiState
-import com.nitro.infinite.nitronewsmvvm.presentation.navigation.composable.stringResourceAppContext
+import com.nitro.infinite.nitronewsmvvm.presentation.navigation.composable.stringResAppContext
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_list.composable.ArticleList
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.common.ArticleCardShimmer
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.common.SearchShimmer
@@ -73,7 +73,7 @@ fun ArticleListScreen(
                         value = state.searchText,
                         onValueChange = onValueChange,
                         placeholder = {
-                            Text(text = stringResourceAppContext(R.string.search_for_title))
+                            Text(text = stringResAppContext(R.string.search_for_title))
                         },
                         leadingIcon = {
                             Icon(

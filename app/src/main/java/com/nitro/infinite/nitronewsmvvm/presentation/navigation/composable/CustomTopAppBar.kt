@@ -14,20 +14,19 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.nitro.infinite.nitronewsmvvm.R
 import com.nitro.infinite.nitronewsmvvm.domain.model.Language
-import com.nitro.infinite.nitronewsmvvm.presentation.screen.language.LanguageScreen
+import com.nitro.infinite.nitronewsmvvm.presentation.screen.language.LanguageDropdown
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CustomTopAppBar(
     title: Int,
     currentLanguage: Language,
-    onLanguageEvent: (Language) -> Unit
+    onLanguageSelected: (Language) -> Unit
 ) {
     Box(
         modifier = Modifier
@@ -44,25 +43,15 @@ fun CustomTopAppBar(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
-                text = stringResourceAppContext(title),
-                color = colorResource(id = R.color.body),
+                text = stringResAppContext(title),
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
             )
 
-            LanguageScreen(
+            LanguageDropdown(
                 currentLanguage = currentLanguage,
-                onEvent = onLanguageEvent
+                onLanguageSelected = onLanguageSelected
             )
-//            IconButton(
-//                onClick = {}
-//            ) {
-//                Icon(
-//                    Icons.Default.Settings,
-//                    contentDescription = "Change Language",
-//                    tint = colorResource(id = R.color.body)
-//                )
-//            }
         }
     }
 }
@@ -73,6 +62,6 @@ fun CustomTopAppBarPreview() {
     CustomTopAppBar(
         R.string.app_name,
         currentLanguage = Language.ENGLISH,
-        onLanguageEvent = { }
+        onLanguageSelected = { }
     )
 }

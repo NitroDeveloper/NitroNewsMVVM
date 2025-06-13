@@ -5,5 +5,5 @@
     <string name="menu_bookmark">รายการโปรด</string>
     <string name="select_language">เลือกภาษา</string>
     <string name="search_for_title">ค้นหาชื่อเรื่อง</string>
-
+    <string name="not_saved_your_bookmark">คุณยังไม่ได้บันทึกรายการโปรด</string>
 </resources>

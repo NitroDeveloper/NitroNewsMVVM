@@ -4,4 +4,5 @@
     <string name="menu_bookmark">Bookmark</string>
     <string name="select_language">Select Language</string>
     <string name="search_for_title">Search for title</string>
+    <string name="not_saved_your_bookmark">You haven\'t saved your bookmark yet.</string>
 </resources>

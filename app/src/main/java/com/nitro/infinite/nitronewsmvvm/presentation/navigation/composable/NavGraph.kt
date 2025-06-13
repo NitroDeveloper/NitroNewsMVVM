@@ -113,7 +113,7 @@ fun NavGraph() {
                     CustomTopAppBar(
                         bottomNavItems[selectedItem].title,
                         currentLanguage = currentLanguage,
-                        onLanguageEvent = languageViewModel::setLanguage
+                        onLanguageSelected = languageViewModel::setLanguage
                     )
                 }
             },
@@ -222,7 +222,7 @@ fun setLocale(context: Context, language: String): Context {
 val LocalAppContext = staticCompositionLocalOf<Context> { error("No context") }
 
 @Composable
-fun stringResourceAppContext(@StringRes id: Int): String {
+fun stringResAppContext(@StringRes id: Int): String {
     val context = LocalAppContext.current
     return remember(id, context) {
         context.getString(id)

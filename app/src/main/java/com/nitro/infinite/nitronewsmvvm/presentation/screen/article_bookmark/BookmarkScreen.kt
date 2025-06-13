@@ -13,6 +13,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.nitro.infinite.nitronewsmvvm.R
 import com.nitro.infinite.nitronewsmvvm.domain.model.Article
 import com.nitro.infinite.nitronewsmvvm.presentation.common.UiState
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_list.composable.ArticleList
@@ -43,7 +44,7 @@ fun BookmarkScreen(
                         }
                     )
                 } else {
-                    EmptyScreen(msg = "You have not saved news so far !")
+                    EmptyScreen(msgResId = R.string.not_saved_your_bookmark)
                 }
             }
         }

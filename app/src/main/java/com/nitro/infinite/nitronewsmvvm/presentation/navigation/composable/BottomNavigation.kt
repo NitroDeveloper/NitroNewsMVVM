@@ -50,7 +50,7 @@ fun BottomNavigation(
                         )
                         Spacer(modifier = Modifier.height(ExtraSmallPadding2))
                         Text(
-                            text = stringResourceAppContext(id = item.text),
+                            text = stringResAppContext(id = item.text),
                             style = MaterialTheme.typography.labelSmall
                         )
                     }
