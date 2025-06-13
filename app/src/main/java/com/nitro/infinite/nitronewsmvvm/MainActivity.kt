@@ -4,7 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.nitro.infinite.nitronewsmvvm.presentation.navigation.composable.NavGraph
+import com.nitro.infinite.nitronewsmvvm.presentation.navigation.NavGraph
 import com.nitro.infinite.nitronewsmvvm.presentation.theme.NitroNewsMVVMTheme
 import dagger.hilt.android.AndroidEntryPoint
 

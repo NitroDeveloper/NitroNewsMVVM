@@ -1,4 +1,4 @@
-package com.nitro.infinite.nitronewsmvvm.presentation.screen.common
+package com.nitro.infinite.nitronewsmvvm.presentation.components
 
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -23,7 +23,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.unit.dp
 import com.nitro.infinite.nitronewsmvvm.R
-import com.nitro.infinite.nitronewsmvvm.presentation.Dimens
+import com.nitro.infinite.nitronewsmvvm.presentation.util.Dimens
 
 fun Modifier.shimmerEffect() = composed {
     val transition = rememberInfiniteTransition()

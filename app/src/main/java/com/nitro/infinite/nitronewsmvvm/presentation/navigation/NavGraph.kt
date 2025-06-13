@@ -1,4 +1,4 @@
-package com.nitro.infinite.nitronewsmvvm.presentation.navigation.composable
+package com.nitro.infinite.nitronewsmvvm.presentation.navigation
 
 import android.content.Context
 import android.content.res.Configuration
@@ -25,7 +25,6 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.nitro.infinite.nitronewsmvvm.R
 import com.nitro.infinite.nitronewsmvvm.domain.model.Article
-import com.nitro.infinite.nitronewsmvvm.presentation.navigation.Route
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_bookmark.BookmarkScreen
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_bookmark.BookmarkViewModel
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_details.ArticleDetailsScreen
@@ -33,7 +32,10 @@ import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_details.Deta
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_list.ArticleListScreen
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_list.ArticleListViewModel
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.language.LanguageViewModel
-import com.nitro.infinite.nitronewsmvvm.presentation.util.UIEffectHandler
+import com.nitro.infinite.nitronewsmvvm.presentation.navigation.composable.BottomNavigation
+import com.nitro.infinite.nitronewsmvvm.presentation.navigation.composable.BottomNavigationItem
+import com.nitro.infinite.nitronewsmvvm.presentation.navigation.composable.TopAppBarCustom
+import com.nitro.infinite.nitronewsmvvm.presentation.components.UIEffectHandler
 import kotlinx.coroutines.flow.merge
 import java.util.Locale
 
@@ -110,7 +112,7 @@ fun NavGraph() {
             modifier = Modifier.fillMaxSize(),
             topBar = { ->
                 if (isTopAndBottomBarVisible) {
-                    CustomTopAppBar(
+                    TopAppBarCustom(
                         bottomNavItems[selectedItem].title,
                         currentLanguage = currentLanguage,
                         onLanguageSelected = languageViewModel::setLanguage

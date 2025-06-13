@@ -1,4 +1,4 @@
-package com.nitro.infinite.nitronewsmvvm.presentation.common
+package com.nitro.infinite.nitronewsmvvm.presentation.components
 
 sealed class UiState {
     object Loading : UiState()

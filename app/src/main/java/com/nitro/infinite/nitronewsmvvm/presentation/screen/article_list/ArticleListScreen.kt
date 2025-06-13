@@ -26,11 +26,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.nitro.infinite.nitronewsmvvm.R
 import com.nitro.infinite.nitronewsmvvm.domain.model.Article
-import com.nitro.infinite.nitronewsmvvm.presentation.common.UiState
-import com.nitro.infinite.nitronewsmvvm.presentation.navigation.composable.stringResAppContext
+import com.nitro.infinite.nitronewsmvvm.presentation.components.UiState
+import com.nitro.infinite.nitronewsmvvm.presentation.navigation.stringResAppContext
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_list.composable.ArticleList
-import com.nitro.infinite.nitronewsmvvm.presentation.screen.common.ArticleCardShimmer
-import com.nitro.infinite.nitronewsmvvm.presentation.screen.common.SearchShimmer
+import com.nitro.infinite.nitronewsmvvm.presentation.components.ArticleCardShimmer
+import com.nitro.infinite.nitronewsmvvm.presentation.components.SearchShimmer
 import com.nitro.infinite.nitronewsmvvm.presentation.util.clearFocusOnTapOrScroll
 import kotlinx.coroutines.launch
 

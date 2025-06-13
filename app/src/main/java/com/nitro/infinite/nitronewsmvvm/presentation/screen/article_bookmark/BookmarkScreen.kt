@@ -15,9 +15,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.nitro.infinite.nitronewsmvvm.R
 import com.nitro.infinite.nitronewsmvvm.domain.model.Article
-import com.nitro.infinite.nitronewsmvvm.presentation.common.UiState
+import com.nitro.infinite.nitronewsmvvm.presentation.components.UiState
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_list.composable.ArticleList
-import com.nitro.infinite.nitronewsmvvm.presentation.screen.common.EmptyScreen
+import com.nitro.infinite.nitronewsmvvm.presentation.components.EmptyScreen
 
 @Composable
 fun BookmarkScreen(

@@ -4,8 +4,8 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nitro.infinite.nitronewsmvvm.domain.usecase.GetRemoteArticlesUseCase
-import com.nitro.infinite.nitronewsmvvm.presentation.common.UiState
-import com.nitro.infinite.nitronewsmvvm.presentation.util.UIComponent
+import com.nitro.infinite.nitronewsmvvm.presentation.components.UiState
+import com.nitro.infinite.nitronewsmvvm.presentation.components.UIComponent
 import com.skydoves.sandwich.message
 import com.skydoves.sandwich.onFailure
 import com.skydoves.sandwich.onSuccess

@@ -1,7 +1,7 @@
 package com.nitro.infinite.nitronewsmvvm.presentation.screen.article_list
 
 import com.nitro.infinite.nitronewsmvvm.domain.model.Article
-import com.nitro.infinite.nitronewsmvvm.presentation.common.UiState
+import com.nitro.infinite.nitronewsmvvm.presentation.components.UiState
 
 data class ArticleListState(
     val status: UiState = UiState.Loading,

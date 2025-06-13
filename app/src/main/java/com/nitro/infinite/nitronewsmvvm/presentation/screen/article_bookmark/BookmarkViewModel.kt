@@ -4,8 +4,8 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nitro.infinite.nitronewsmvvm.domain.usecase.GetLocalBookmarksUseCase
-import com.nitro.infinite.nitronewsmvvm.presentation.common.UiState
-import com.nitro.infinite.nitronewsmvvm.presentation.util.UIComponent
+import com.nitro.infinite.nitronewsmvvm.presentation.components.UiState
+import com.nitro.infinite.nitronewsmvvm.presentation.components.UIComponent
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow

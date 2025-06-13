@@ -6,7 +6,7 @@ import com.nitro.infinite.nitronewsmvvm.domain.model.Article
 import com.nitro.infinite.nitronewsmvvm.domain.usecase.DeleteLocalBookmarkUseCase
 import com.nitro.infinite.nitronewsmvvm.domain.usecase.GetLocalBookmarkByIdUseCase
 import com.nitro.infinite.nitronewsmvvm.domain.usecase.UpsertLocalBookmarkUseCase
-import com.nitro.infinite.nitronewsmvvm.presentation.util.UIComponent
+import com.nitro.infinite.nitronewsmvvm.presentation.components.UIComponent
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow

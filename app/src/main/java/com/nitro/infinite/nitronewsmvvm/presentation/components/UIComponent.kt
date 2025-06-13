@@ -1,4 +1,4 @@
-package com.nitro.infinite.nitronewsmvvm.presentation.util
+package com.nitro.infinite.nitronewsmvvm.presentation.components
 
 import android.widget.Toast
 import androidx.compose.runtime.Composable

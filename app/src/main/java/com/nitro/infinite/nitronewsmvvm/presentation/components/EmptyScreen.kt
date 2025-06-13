@@ -1,4 +1,4 @@
-package com.nitro.infinite.nitronewsmvvm.presentation.screen.common
+package com.nitro.infinite.nitronewsmvvm.presentation.components
 
 import android.content.res.Configuration.UI_MODE_NIGHT_YES
 import androidx.annotation.StringRes
@@ -28,7 +28,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.nitro.infinite.nitronewsmvvm.R
-import com.nitro.infinite.nitronewsmvvm.presentation.navigation.composable.stringResAppContext
+import com.nitro.infinite.nitronewsmvvm.presentation.navigation.stringResAppContext
 
 @Composable
 fun EmptyScreen(@StringRes msgResId: Int) {
