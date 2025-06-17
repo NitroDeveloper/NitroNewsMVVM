@@ -6,7 +6,7 @@ import com.skydoves.sandwich.ApiResponse
 import com.skydoves.sandwich.ktor.getApiResponse
 import io.ktor.client.HttpClient
 
-class ApiRepositoryImpl(
+class RemoteNewsRepositoryImpl(
     private val httpClient: HttpClient
 ) : ApiRepository {
 

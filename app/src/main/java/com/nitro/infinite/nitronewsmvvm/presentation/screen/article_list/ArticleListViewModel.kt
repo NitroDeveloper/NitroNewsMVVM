@@ -3,9 +3,11 @@ package com.nitro.infinite.nitronewsmvvm.presentation.screen.article_list
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.nitro.infinite.nitronewsmvvm.domain.usecase.GetCachedArticlesUseCase
 import com.nitro.infinite.nitronewsmvvm.domain.usecase.GetRemoteArticlesUseCase
-import com.nitro.infinite.nitronewsmvvm.presentation.components.UiState
+import com.nitro.infinite.nitronewsmvvm.domain.usecase.UpsertArticlesUseCase
 import com.nitro.infinite.nitronewsmvvm.presentation.components.UIComponent
+import com.nitro.infinite.nitronewsmvvm.presentation.components.UiState
 import com.skydoves.sandwich.message
 import com.skydoves.sandwich.onFailure
 import com.skydoves.sandwich.onSuccess
@@ -20,7 +22,9 @@ import javax.inject.Inject
 
 @HiltViewModel
 class ArticleListViewModel @Inject constructor(
-    private val getNewsUseCase: GetRemoteArticlesUseCase
+    private val getNewsUseCase: GetRemoteArticlesUseCase,
+    private val upsertArticlesUseCase: UpsertArticlesUseCase,
+    private val getCachedArticlesUseCase: GetCachedArticlesUseCase
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(ArticleListState())
@@ -36,8 +40,13 @@ class ArticleListViewModel @Inject constructor(
     fun getAllArticles() {
         viewModelScope.launch {
             _state.update { it.copy(status = UiState.Loading) }
+
             getNewsUseCase()
                 .onSuccess {
+                    viewModelScope.launch {
+                        upsertArticlesUseCase(data.articles)
+                    }
+
                     _state.update {
                         it.copy(
                             status = UiState.Success,
@@ -48,13 +57,28 @@ class ArticleListViewModel @Inject constructor(
                     Log.d(TAG, "onSuccess: articles size ${data.articles.size}")
                 }
                 .onFailure {
-                    _state.update {
-                        it.copy(
-                            status = UiState.Error(message())
-                        )
+                    viewModelScope.launch {
+                        val cachedArticles = getCachedArticlesUseCase()
+
+                        if (cachedArticles.isNotEmpty()) {
+                            _state.update {
+                                it.copy(
+                                    status = UiState.Success,
+                                    articles = cachedArticles,
+                                    filteredArticles = cachedArticles,
+                                )
+                            }
+                        } else {
+                            _state.update {
+                                it.copy(
+                                    status = UiState.Error(message = message())
+                                )
+                            }
+                        }
                     }
                     Log.d(TAG, "onFailure: ${message()}")
                 }
+
         }
     }
 

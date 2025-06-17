@@ -126,6 +126,7 @@ fun NavGraph() {
                     modifier = Modifier.padding(paddingValues)
                 ) {
                     composable(route = Route.HomeScreen.route) {
+                        val homeViewModel = hiltViewModel<ArticleListViewModel>()
                         val state by homeViewModel.state.collectAsStateWithLifecycle()
 
                         ArticleListScreen(
@@ -141,6 +142,7 @@ fun NavGraph() {
                         )
                     }
                     composable(route = Route.DetailsScreen.route) {
+
                         navController.previousBackStackEntry?.savedStateHandle?.get<Article?>("article")
                             ?.let { article ->
                                 val state by detailsViewModel.state.collectAsStateWithLifecycle()

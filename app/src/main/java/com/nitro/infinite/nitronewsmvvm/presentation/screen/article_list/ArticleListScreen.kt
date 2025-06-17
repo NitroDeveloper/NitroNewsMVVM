@@ -5,16 +5,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
@@ -24,13 +18,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.nitro.infinite.nitronewsmvvm.R
 import com.nitro.infinite.nitronewsmvvm.domain.model.Article
-import com.nitro.infinite.nitronewsmvvm.presentation.components.UiState
-import com.nitro.infinite.nitronewsmvvm.presentation.navigation.stringResAppContext
-import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_list.composable.ArticleList
 import com.nitro.infinite.nitronewsmvvm.presentation.components.ArticleCardShimmer
 import com.nitro.infinite.nitronewsmvvm.presentation.components.SearchShimmer
+import com.nitro.infinite.nitronewsmvvm.presentation.components.UiState
+import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_list.composable.ArticleList
+import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_list.composable.ArticleSearch
 import com.nitro.infinite.nitronewsmvvm.presentation.util.clearFocusOnTapOrScroll
 import kotlinx.coroutines.launch
 
@@ -68,21 +61,9 @@ fun ArticleListScreen(
                         .padding(horizontal = 20.dp)
                         .clearFocusOnTapOrScroll()
                 ) {
-
-                    OutlinedTextField(
-                        value = state.searchText,
-                        onValueChange = onValueChange,
-                        placeholder = {
-                            Text(text = stringResAppContext(R.string.search_for_title))
-                        },
-                        leadingIcon = {
-                            Icon(
-                                imageVector = Icons.Rounded.Search,
-                                contentDescription = null
-                            )
-                        },
-                        shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.fillMaxWidth()
+                    ArticleSearch(
+                        searchText = state.searchText,
+                        onSearch = onValueChange
                     )
 
                     Spacer(modifier = Modifier.height(16.dp))

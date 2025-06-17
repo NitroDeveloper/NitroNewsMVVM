@@ -1,14 +1,15 @@
 package com.nitro.infinite.nitronewsmvvm.domain.usecase
 
 
-import com.nitro.infinite.nitronewsmvvm.data.local.NewsDao
+import com.nitro.infinite.nitronewsmvvm.data.local.BookmarkedDao
+import com.nitro.infinite.nitronewsmvvm.data.mapper.ArticleMapper.toBookmarkedModel
 import com.nitro.infinite.nitronewsmvvm.domain.model.Article
 import javax.inject.Inject
 
 class GetLocalBookmarkByIdUseCase @Inject constructor(
-    private val newsDao: NewsDao
+    private val newsDao: BookmarkedDao
 ) {
     suspend operator fun invoke(url: String): Article? {
-        return newsDao.getBookmarkById(url = url)
+        return newsDao.getById(url = url)?.toBookmarkedModel()
     }
 }
