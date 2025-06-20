@@ -25,6 +25,10 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.nitro.infinite.nitronewsmvvm.R
 import com.nitro.infinite.nitronewsmvvm.domain.model.Article
+import com.nitro.infinite.nitronewsmvvm.presentation.components.UIEffectHandler
+import com.nitro.infinite.nitronewsmvvm.presentation.navigation.components.BottomNavigation
+import com.nitro.infinite.nitronewsmvvm.presentation.navigation.components.BottomNavigationItem
+import com.nitro.infinite.nitronewsmvvm.presentation.navigation.components.TopAppBarCustom
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_bookmark.BookmarkScreen
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_bookmark.BookmarkViewModel
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_details.ArticleDetailsScreen
@@ -32,12 +36,10 @@ import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_details.Deta
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_list.ArticleListScreen
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_list.ArticleListViewModel
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.language.LanguageViewModel
-import com.nitro.infinite.nitronewsmvvm.presentation.navigation.composable.BottomNavigation
-import com.nitro.infinite.nitronewsmvvm.presentation.navigation.composable.BottomNavigationItem
-import com.nitro.infinite.nitronewsmvvm.presentation.navigation.composable.TopAppBarCustom
-import com.nitro.infinite.nitronewsmvvm.presentation.components.UIEffectHandler
 import kotlinx.coroutines.flow.merge
 import java.util.Locale
+
+val LocalAppContext = staticCompositionLocalOf<Context> { error("No context") }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -222,8 +224,6 @@ fun setLocale(context: Context, language: String): Context {
     config.setLocale(locale)
     return context.createConfigurationContext(config)
 }
-
-val LocalAppContext = staticCompositionLocalOf<Context> { error("No context") }
 
 @Composable
 fun stringResAppContext(@StringRes id: Int): String {

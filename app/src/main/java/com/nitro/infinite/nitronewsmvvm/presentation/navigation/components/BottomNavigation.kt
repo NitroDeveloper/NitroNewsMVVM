@@ -1,4 +1,4 @@
-package com.nitro.infinite.nitronewsmvvm.presentation.navigation.composable
+package com.nitro.infinite.nitronewsmvvm.presentation.navigation.components
 
 import android.content.res.Configuration.UI_MODE_NIGHT_YES
 import androidx.annotation.DrawableRes

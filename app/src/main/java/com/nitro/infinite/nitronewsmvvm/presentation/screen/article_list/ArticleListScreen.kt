@@ -22,8 +22,8 @@ import com.nitro.infinite.nitronewsmvvm.domain.model.Article
 import com.nitro.infinite.nitronewsmvvm.presentation.components.ArticleCardShimmer
 import com.nitro.infinite.nitronewsmvvm.presentation.components.SearchShimmer
 import com.nitro.infinite.nitronewsmvvm.presentation.components.UiState
-import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_list.composable.ArticleList
-import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_list.composable.ArticleSearch
+import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_list.components.ArticleList
+import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_list.components.ArticleSearch
 import com.nitro.infinite.nitronewsmvvm.presentation.util.clearFocusOnTapOrScroll
 import kotlinx.coroutines.launch
 

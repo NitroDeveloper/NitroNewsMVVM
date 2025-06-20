@@ -1,4 +1,4 @@
-package com.nitro.infinite.nitronewsmvvm.presentation.screen.article_details.composable
+package com.nitro.infinite.nitronewsmvvm.presentation.screen.article_details.components
 
 import android.content.res.Configuration.UI_MODE_NIGHT_YES
 import androidx.compose.foundation.layout.WindowInsets

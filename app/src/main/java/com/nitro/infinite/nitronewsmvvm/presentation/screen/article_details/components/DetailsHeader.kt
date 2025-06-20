@@ -1,4 +1,4 @@
-package com.nitro.infinite.nitronewsmvvm.presentation.screen.article_details.composable
+package com.nitro.infinite.nitronewsmvvm.presentation.screen.article_details.components
 
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.clickable

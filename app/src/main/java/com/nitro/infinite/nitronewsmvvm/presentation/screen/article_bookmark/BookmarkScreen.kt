@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.dp
 import com.nitro.infinite.nitronewsmvvm.R
 import com.nitro.infinite.nitronewsmvvm.domain.model.Article
 import com.nitro.infinite.nitronewsmvvm.presentation.components.UiState
-import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_list.composable.ArticleList
+import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_list.components.ArticleList
 import com.nitro.infinite.nitronewsmvvm.presentation.components.EmptyScreen
 
 @Composable

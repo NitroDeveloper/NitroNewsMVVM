@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -15,8 +14,8 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.nitro.infinite.nitronewsmvvm.domain.model.Article
 import com.nitro.infinite.nitronewsmvvm.domain.model.Source
-import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_details.composable.ArticleHeader
-import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_details.composable.ArticleTopBar
+import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_details.components.ArticleHeader
+import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_details.components.ArticleTopBar
 import com.nitro.infinite.nitronewsmvvm.presentation.theme.NitroNewsMVVMTheme
 
 @Composable

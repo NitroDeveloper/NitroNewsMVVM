@@ -1,4 +1,4 @@
-package com.nitro.infinite.nitronewsmvvm.presentation.navigation.composable
+package com.nitro.infinite.nitronewsmvvm.presentation.navigation.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
