@@ -30,8 +30,8 @@ class ArticleListViewModel @Inject constructor(
     private val _state = MutableStateFlow(ArticleListState())
     val state = _state.asStateFlow()
 
-    private val _sideEffect = MutableSharedFlow<UIComponent>()
-    val sideEffect = _sideEffect.asSharedFlow()
+    private val _effect = MutableSharedFlow<UIComponent>()
+    val effect = _effect.asSharedFlow()
 
     init {
         getAllArticles()

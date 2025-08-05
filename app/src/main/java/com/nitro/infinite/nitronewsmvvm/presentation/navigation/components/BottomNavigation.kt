@@ -22,10 +22,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.nitro.infinite.nitronewsmvvm.R
-import com.nitro.infinite.nitronewsmvvm.presentation.navigation.stringResAppContext
+import com.nitro.infinite.nitronewsmvvm.presentation.navigation.model.BottomNavigationItem
+import com.nitro.infinite.nitronewsmvvm.presentation.util.stringResAppContext
+import com.nitro.infinite.nitronewsmvvm.presentation.theme.NitroNewsMVVMTheme
 import com.nitro.infinite.nitronewsmvvm.presentation.util.Dimens.ExtraSmallPadding2
 import com.nitro.infinite.nitronewsmvvm.presentation.util.Dimens.IconSize
-import com.nitro.infinite.nitronewsmvvm.presentation.theme.NitroNewsMVVMTheme
 
 @Composable
 fun BottomNavigation(
@@ -68,13 +69,6 @@ fun BottomNavigation(
     }
 }
 
-data class BottomNavigationItem(
-    @DrawableRes val icon: Int,
-    @StringRes val text: Int,
-    @StringRes val title: Int
-)
-
-@Preview
 @Preview(uiMode = UI_MODE_NIGHT_YES)
 @Composable
 fun NewsBottomNavigationPreview() {

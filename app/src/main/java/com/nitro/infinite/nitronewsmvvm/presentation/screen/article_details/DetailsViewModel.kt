@@ -26,8 +26,8 @@ class DetailsViewModel @Inject constructor(
     private val _state = MutableStateFlow(ArticleDetailState())
     val state = _state.asStateFlow()
 
-    private val _sideEffect = MutableSharedFlow<UIComponent>()
-    val sideEffect = _sideEffect.asSharedFlow()
+    private val _effect = MutableSharedFlow<UIComponent>()
+    val effect = _effect.asSharedFlow()
 
     fun checkIfBookmarked(url: String) {
         viewModelScope.launch {
@@ -37,15 +37,33 @@ class DetailsViewModel @Inject constructor(
     }
 
     fun onEvent(event: DetailsEvent) {
-        when (event) {
-            is DetailsEvent.UpsertDeleteBookmark -> {
-                viewModelScope.launch {
-                    val article = getLocalBookmarkByIdUseCase(url = event.article.url)
-                    if (article == null) {
-                        upsertArticle(article = event.article)
-                    } else {
-                        deleteArticle(article = event.article)
+        viewModelScope.launch {
+            when (event) {
+                is DetailsEvent.UpsertDeleteBookmark -> {
+                    viewModelScope.launch {
+                        val article = getLocalBookmarkByIdUseCase(url = event.article.url)
+                        if (article == null) {
+                            upsertArticle(article = event.article)
+                        } else {
+                            deleteArticle(article = event.article)
+                        }
                     }
+                }
+
+                is DetailsEvent.OnOpenBrowser -> {
+                    _effect.emit(
+                        UIComponent.Dialog(
+                            title = event.title,
+                            message = event.desc,
+                            submitText = event.submitText,
+                            dismissText = event.dismissText,
+                            onConfirm = {
+                                viewModelScope.launch {
+                                    _effect.emit(UIComponent.OpenBrowser(event.url))
+                                }
+                            }
+                        )
+                    )
                 }
             }
         }
@@ -54,12 +72,13 @@ class DetailsViewModel @Inject constructor(
     private suspend fun upsertArticle(article: Article) {
         upsertLocalBookmarkUseCase(article)
         _state.update { it.copy(isBookmarked = true) }
-        _sideEffect.emit(UIComponent.Toast("Article Inserted"))
+        _effect.emit(UIComponent.Toast("Article Inserted"))
     }
 
     private suspend fun deleteArticle(article: Article) {
         deleteLocalBookmarkUseCase(article)
         _state.update { it.copy(isBookmarked = false) }
-        _sideEffect.emit(UIComponent.Toast("Article Deleted"))
+        _effect.emit(UIComponent.Toast("Article Deleted"))
     }
+
 }

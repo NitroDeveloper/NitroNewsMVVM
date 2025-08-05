@@ -4,8 +4,8 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nitro.infinite.nitronewsmvvm.domain.usecase.GetLocalBookmarksUseCase
-import com.nitro.infinite.nitronewsmvvm.presentation.components.UiState
 import com.nitro.infinite.nitronewsmvvm.presentation.components.UIComponent
+import com.nitro.infinite.nitronewsmvvm.presentation.components.UiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -24,13 +24,12 @@ class BookmarkViewModel @Inject constructor(
     private val _state = MutableStateFlow(BookmarkState())
     val state = _state.asStateFlow()
 
-    private val _sideEffect = MutableSharedFlow<UIComponent>()
-    val sideEffect = _sideEffect.asSharedFlow()
+    private val _effect = MutableSharedFlow<UIComponent>()
+    val effect = _effect.asSharedFlow()
 
     init {
         getLocalBookmarks()
     }
-
 
     fun getLocalBookmarks() {
         _state.update { it.copy(status = UiState.Loading) }

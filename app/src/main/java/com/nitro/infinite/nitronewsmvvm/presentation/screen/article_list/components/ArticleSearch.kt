@@ -22,7 +22,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.nitro.infinite.nitronewsmvvm.R
-import com.nitro.infinite.nitronewsmvvm.presentation.navigation.stringResAppContext
+import com.nitro.infinite.nitronewsmvvm.presentation.util.stringResAppContext
 
 @Composable
 fun ArticleSearch(

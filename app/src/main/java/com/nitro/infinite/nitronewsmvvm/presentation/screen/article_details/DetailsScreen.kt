@@ -12,8 +12,10 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import com.nitro.infinite.nitronewsmvvm.R
 import com.nitro.infinite.nitronewsmvvm.domain.model.Article
 import com.nitro.infinite.nitronewsmvvm.domain.model.Source
+import com.nitro.infinite.nitronewsmvvm.presentation.util.stringResAppContext
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_details.components.ArticleHeader
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_details.components.ArticleTopBar
 import com.nitro.infinite.nitronewsmvvm.presentation.theme.NitroNewsMVVMTheme
@@ -25,6 +27,11 @@ fun ArticleDetailsScreen(
     navigateUp: () -> Unit,
     event: (DetailsEvent) -> Unit,
 ) {
+    val linkTitle = stringResAppContext(R.string.website_link_title)
+    val linkDesc = stringResAppContext(R.string.website_link_desc)
+    val linkSubmitText = stringResAppContext(R.string.confirm)
+    val linkDismissText = stringResAppContext(R.string.cancel)
+
     Column(
         modifier = Modifier.fillMaxSize()
     ) {
@@ -35,7 +42,17 @@ fun ArticleDetailsScreen(
                 event(DetailsEvent.UpsertDeleteBookmark(article))
             },
             onShareClick = {/*TODO()*/ },
-            onBrowsingClick = {/*TODO()*/ },
+            onBrowsingClick = {
+                event(
+                    DetailsEvent.OnOpenBrowser(
+                        title = linkTitle,
+                        desc = linkDesc,
+                        submitText = linkSubmitText,
+                        dismissText = linkDismissText,
+                        article.url
+                    )
+                )
+            },
         )
 
         LazyColumn(

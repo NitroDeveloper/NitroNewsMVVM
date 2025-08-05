@@ -7,4 +7,9 @@
     <string name="search_for_title">ค้นหาชื่อเรื่อง</string>
     <string name="not_saved_your_bookmark">คุณยังไม่ได้บันทึกรายการโปรด</string>
     <string name="clear_search">ล้างการค้นหา</string>
+    <string name="confirm">ตกลง</string>
+    <string name="cancel">ยกเลิก</string>
+    <string name="website_link_title">ลิงค์ไปยังเว็บไซต์</string>
+    <string name="website_link_desc">คุณยืนยันที่จะลิงค์ไปยังเว็บไซต์ภายนอกแอปใช้หรือไม่?</string>
+    <string name="cannot_open_browser">ไม่สามารถเปิดเบราเซอร์ภายนอกได้</string>
 </resources>

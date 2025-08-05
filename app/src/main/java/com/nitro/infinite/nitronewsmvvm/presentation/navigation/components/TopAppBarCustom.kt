@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.dp
 import com.nitro.infinite.nitronewsmvvm.R
 import com.nitro.infinite.nitronewsmvvm.domain.model.Language
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.language.LanguageDropdown
-import com.nitro.infinite.nitronewsmvvm.presentation.navigation.stringResAppContext
+import com.nitro.infinite.nitronewsmvvm.presentation.util.stringResAppContext
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

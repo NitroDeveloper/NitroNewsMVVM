@@ -28,7 +28,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.nitro.infinite.nitronewsmvvm.R
-import com.nitro.infinite.nitronewsmvvm.presentation.navigation.stringResAppContext
+import com.nitro.infinite.nitronewsmvvm.presentation.util.stringResAppContext
 
 @Composable
 fun EmptyScreen(@StringRes msgResId: Int) {
