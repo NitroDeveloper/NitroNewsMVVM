@@ -17,13 +17,13 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class DetailsViewModel @Inject constructor(
+class ArticleViewModel @Inject constructor(
     private val getLocalBookmarkByIdUseCase: GetLocalBookmarkByIdUseCase,
     private val upsertLocalBookmarkUseCase: UpsertLocalBookmarkUseCase,
     private val deleteLocalBookmarkUseCase: DeleteLocalBookmarkUseCase
 ) : ViewModel() {
 
-    private val _state = MutableStateFlow(ArticleDetailState())
+    private val _state = MutableStateFlow(ArticleState())
     val state = _state.asStateFlow()
 
     private val _effect = MutableSharedFlow<UIComponent>()
@@ -36,10 +36,10 @@ class DetailsViewModel @Inject constructor(
         }
     }
 
-    fun onEvent(event: DetailsEvent) {
+    fun onEvent(event: ArticleEvent) {
         viewModelScope.launch {
             when (event) {
-                is DetailsEvent.UpsertDeleteBookmark -> {
+                is ArticleEvent.UpsertDeleteBookmark -> {
                     viewModelScope.launch {
                         val article = getLocalBookmarkByIdUseCase(url = event.article.url)
                         if (article == null) {
@@ -50,7 +50,7 @@ class DetailsViewModel @Inject constructor(
                     }
                 }
 
-                is DetailsEvent.OnOpenBrowser -> {
+                is ArticleEvent.OnOpenBrowser -> {
                     _effect.emit(
                         UIComponent.Dialog(
                             title = event.title,

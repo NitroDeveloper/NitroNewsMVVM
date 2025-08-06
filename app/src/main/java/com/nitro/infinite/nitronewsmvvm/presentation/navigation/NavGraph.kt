@@ -29,8 +29,8 @@ import com.nitro.infinite.nitronewsmvvm.presentation.navigation.components.Botto
 import com.nitro.infinite.nitronewsmvvm.presentation.navigation.components.TopAppBarCustom
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_bookmark.BookmarkScreen
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_bookmark.BookmarkViewModel
-import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_details.ArticleDetailsScreen
-import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_details.DetailsViewModel
+import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_details.ArticleScreen
+import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_details.ArticleViewModel
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_list.ArticleListScreen
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_list.ArticleListViewModel
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.language.LanguageViewModel
@@ -54,14 +54,14 @@ fun NavGraph() {
 
     // --- ViewModels ---
     val homeViewModel = hiltViewModel<ArticleListViewModel>()
-    val detailsViewModel = hiltViewModel<DetailsViewModel>()
+    val articleViewModel = hiltViewModel<ArticleViewModel>()
     val bookmarkViewModel = hiltViewModel<BookmarkViewModel>()
 
     // --- Effect Handling ---
-    val mergedEffect = remember(homeViewModel, detailsViewModel, bookmarkViewModel) {
+    val mergedEffect = remember(homeViewModel, articleViewModel, bookmarkViewModel) {
         merge(
             homeViewModel.effect,
-            detailsViewModel.effect,
+            articleViewModel.effect,
             bookmarkViewModel.effect
         )
     }
@@ -108,7 +108,7 @@ fun NavGraph() {
                     navController = navController,
                     paddingValues = paddingValues,
                     homeViewModel = homeViewModel,
-                    detailsViewModel = detailsViewModel,
+                    articleViewModel = articleViewModel,
                     bookmarkViewModel = bookmarkViewModel
                 )
             },
@@ -135,7 +135,7 @@ fun NavigationHost(
     navController: NavHostController,
     paddingValues: PaddingValues,
     homeViewModel: ArticleListViewModel,
-    detailsViewModel: DetailsViewModel,
+    articleViewModel: ArticleViewModel,
     bookmarkViewModel: BookmarkViewModel
 ) {
     NavHost(
@@ -158,17 +158,17 @@ fun NavigationHost(
         composable(route = Route.DetailsScreen.route) {
             navController.previousBackStackEntry?.savedStateHandle?.get<Article?>(Route.DetailsScreen.route)
                 ?.let { article ->
-                    val state by detailsViewModel.state.collectAsStateWithLifecycle()
+                    val state by articleViewModel.state.collectAsStateWithLifecycle()
 
                     LaunchedEffect(article) {
-                        detailsViewModel.checkIfBookmarked(article.url)
+                        articleViewModel.checkIfBookmarked(article.url)
                     }
 
-                    ArticleDetailsScreen(
+                    ArticleScreen(
                         state = state,
                         article = article,
                         navigateUp = { navController.navigateUp() },
-                        event = detailsViewModel::onEvent,
+                        event = articleViewModel::onEvent,
                     )
                 }
         }

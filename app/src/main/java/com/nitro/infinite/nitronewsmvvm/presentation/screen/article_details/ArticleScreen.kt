@@ -21,11 +21,11 @@ import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_details.comp
 import com.nitro.infinite.nitronewsmvvm.presentation.theme.NitroNewsMVVMTheme
 
 @Composable
-fun ArticleDetailsScreen(
-    state: ArticleDetailState,
+fun ArticleScreen(
+    state: ArticleState,
     article: Article,
     navigateUp: () -> Unit,
-    event: (DetailsEvent) -> Unit,
+    event: (ArticleEvent) -> Unit,
 ) {
     val linkTitle = stringResAppContext(R.string.website_link_title)
     val linkDesc = stringResAppContext(R.string.website_link_desc)
@@ -39,12 +39,12 @@ fun ArticleDetailsScreen(
             isBookmarked = state.isBookmarked,
             onBackClick = navigateUp,
             onBookMarkClick = {
-                event(DetailsEvent.UpsertDeleteBookmark(article))
+                event(ArticleEvent.UpsertDeleteBookmark(article))
             },
             onShareClick = {/*TODO()*/ },
             onBrowsingClick = {
                 event(
-                    DetailsEvent.OnOpenBrowser(
+                    ArticleEvent.OnOpenBrowser(
                         title = linkTitle,
                         desc = linkDesc,
                         submitText = linkSubmitText,
@@ -83,8 +83,8 @@ fun ArticleDetailsScreen(
 @Composable
 fun ArticleDetailsScreenPreview() {
     NitroNewsMVVMTheme(dynamicColor = false) {
-        ArticleDetailsScreen(
-            state = ArticleDetailState(isBookmarked = true),
+        ArticleScreen(
+            state = ArticleState(isBookmarked = true),
             article = Article(
                 author = "Andrew J. Hawkins",
                 title = "Coinbase says Apple blocked its last app release on NFTs in Wallet ... - CryptoSaurus",
