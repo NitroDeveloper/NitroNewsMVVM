@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nitro.infinite.nitronewsmvvm.domain.model.Article
 import com.nitro.infinite.nitronewsmvvm.domain.usecase.DeleteLocalBookmarkUseCase
+import com.nitro.infinite.nitronewsmvvm.domain.usecase.GetCachedArticlesByIdUseCase
 import com.nitro.infinite.nitronewsmvvm.domain.usecase.GetLocalBookmarkByIdUseCase
 import com.nitro.infinite.nitronewsmvvm.domain.usecase.UpsertLocalBookmarkUseCase
 import com.nitro.infinite.nitronewsmvvm.presentation.components.UIComponent
@@ -18,6 +19,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class ArticleViewModel @Inject constructor(
+    private val getCachedArticlesByIdUseCase: GetCachedArticlesByIdUseCase,
     private val getLocalBookmarkByIdUseCase: GetLocalBookmarkByIdUseCase,
     private val upsertLocalBookmarkUseCase: UpsertLocalBookmarkUseCase,
     private val deleteLocalBookmarkUseCase: DeleteLocalBookmarkUseCase
@@ -29,19 +31,12 @@ class ArticleViewModel @Inject constructor(
     private val _effect = MutableSharedFlow<UIComponent>()
     val effect = _effect.asSharedFlow()
 
-    fun checkIfBookmarked(url: String) {
-        viewModelScope.launch {
-            val article = getLocalBookmarkByIdUseCase(url)
-            _state.update { it.copy(isBookmarked = article != null) }
-        }
-    }
-
     fun onEvent(event: ArticleEvent) {
         viewModelScope.launch {
             when (event) {
                 is ArticleEvent.UpsertDeleteBookmark -> {
                     viewModelScope.launch {
-                        val article = getLocalBookmarkByIdUseCase(url = event.article.url)
+                        val article = getLocalBookmarkByIdUseCase(id = event.article.publishedAt)
                         if (article == null) {
                             upsertArticle(article = event.article)
                         } else {
@@ -66,6 +61,21 @@ class ArticleViewModel @Inject constructor(
                     )
                 }
             }
+        }
+    }
+
+    fun loadArticleById(id: String) {
+        viewModelScope.launch {
+            val article = getCachedArticlesByIdUseCase(id)
+            _state.update { it.copy(article = article) }
+            checkIfBookmarked(id)
+        }
+    }
+
+    fun checkIfBookmarked(id: String) {
+        viewModelScope.launch {
+            val article = getLocalBookmarkByIdUseCase(id)
+            _state.update { it.copy(isBookmarked = article != null) }
         }
     }
 

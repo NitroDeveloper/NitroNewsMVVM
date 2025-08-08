@@ -6,12 +6,12 @@ import com.nitro.infinite.nitronewsmvvm.domain.model.Source
 
 @Entity(tableName = "cached_articles")
 data class ArticleEntity(
-    @PrimaryKey val url: String,
+    @PrimaryKey val publishedAt: String,
+    val title: String?,
     val author: String?,
     val content: String?,
     val description: String?,
-    val publishedAt: String?,
     val source: Source?,
-    val title: String?,
+    val url: String?,
     val urlToImage: String?
 )

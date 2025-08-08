@@ -20,7 +20,7 @@ interface BookmarkedDao {
     @Query("SELECT * FROM bookmarked_articles")
     fun getAll(): Flow<List<BookmarkedEntity>>
 
-    @Query("SELECT * FROM bookmarked_articles WHERE url=:url")
-    suspend fun getById(url: String): BookmarkedEntity?
+    @Query("SELECT * FROM bookmarked_articles WHERE publishedAt=:id")
+    suspend fun getById(id: String): BookmarkedEntity?
 
 }

@@ -21,4 +21,8 @@ class ArticleCacheRepositoryImpl @Inject constructor(
             .first()
             .map { it.toArticleModel() }
     }
+
+    override suspend fun getCachedArticleById(id: String): Article {
+        return articleDao.getById(id = id).toArticleModel()
+    }
 }

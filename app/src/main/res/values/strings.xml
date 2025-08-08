@@ -11,4 +11,5 @@
     <string name="website_link_title">Website Links</string>
     <string name="website_link_desc">Do you agree to link to websites outside of the app?</string>
     <string name="cannot_open_browser">Cannot open browser</string>
+    <string name="my_profile">My Profile</string>
 </resources>

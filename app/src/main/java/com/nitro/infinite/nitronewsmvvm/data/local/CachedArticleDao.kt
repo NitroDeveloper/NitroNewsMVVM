@@ -14,4 +14,7 @@ interface CachedArticleDao {
 
     @Query("SELECT * FROM cached_articles")
     fun getAll(): Flow<List<ArticleEntity>>
+
+    @Query("SELECT * FROM cached_articles WHERE publishedAt=:id")
+    suspend fun getById(id: String): ArticleEntity
 }

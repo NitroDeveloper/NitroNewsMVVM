@@ -9,7 +9,7 @@ import javax.inject.Inject
 class GetLocalBookmarkByIdUseCase @Inject constructor(
     private val newsDao: BookmarkedDao
 ) {
-    suspend operator fun invoke(url: String): Article? {
-        return newsDao.getById(url = url)?.toBookmarkedModel()
+    suspend operator fun invoke(id: String): Article? {
+        return newsDao.getById(id = id)?.toBookmarkedModel()
     }
 }

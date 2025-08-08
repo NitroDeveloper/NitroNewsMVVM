@@ -1,9 +1,15 @@
 package com.nitro.infinite.nitronewsmvvm.presentation.navigation
 
+import com.nitro.infinite.nitronewsmvvm.presentation.util.NavArgs
+
 sealed class Route(
     val route: String
 ) {
-    object HomeScreen : Route(route = "homeScreen")
-    object BookmarkScreen : Route(route = "bookmarkScreen")
-    object DetailsScreen : Route(route = "articleDetails")
+    object HomeScreen : Route("homeScreen")
+    object BookmarkScreen : Route("bookmarkScreen")
+    object ProfileScreen : Route("profileScreen")
+
+    object ArticleScreen : Route("articleScreen/{${NavArgs.ARTICLE_ID}}") {
+        fun createRoute(articleId: String) = "articleScreen/$articleId"
+    }
 }

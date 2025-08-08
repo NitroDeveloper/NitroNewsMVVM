@@ -24,7 +24,7 @@ import com.nitro.infinite.nitronewsmvvm.presentation.theme.NitroNewsMVVMTheme
 fun ArticleScreen(
     state: ArticleState,
     article: Article,
-    navigateUp: () -> Unit,
+    onBackClick: () -> Unit,
     event: (ArticleEvent) -> Unit,
 ) {
     val linkTitle = stringResAppContext(R.string.website_link_title)
@@ -37,21 +37,23 @@ fun ArticleScreen(
     ) {
         ArticleTopBar(
             isBookmarked = state.isBookmarked,
-            onBackClick = navigateUp,
+            onBackClick = onBackClick,
             onBookMarkClick = {
                 event(ArticleEvent.UpsertDeleteBookmark(article))
             },
             onShareClick = {/*TODO()*/ },
             onBrowsingClick = {
-                event(
-                    ArticleEvent.OnOpenBrowser(
-                        title = linkTitle,
-                        desc = linkDesc,
-                        submitText = linkSubmitText,
-                        dismissText = linkDismissText,
-                        article.url
+                article.url?.let {
+                    event(
+                        ArticleEvent.OnOpenBrowser(
+                            title = linkTitle,
+                            desc = linkDesc,
+                            submitText = linkSubmitText,
+                            dismissText = linkDismissText,
+                            it
+                        )
                     )
-                )
+                }
             },
         )
 
@@ -81,7 +83,7 @@ fun ArticleScreen(
 
 @Preview(showBackground = true)
 @Composable
-fun ArticleDetailsScreenPreview() {
+fun ArticleScreenPreview() {
     NitroNewsMVVMTheme(dynamicColor = false) {
         ArticleScreen(
             state = ArticleState(isBookmarked = true),
@@ -97,7 +99,7 @@ fun ArticleDetailsScreenPreview() {
                 url = "https://consent.google.com/ml?continue=https://news.google.com/rss/articles/CBMiaWh0dHBzOi8vY3J5cHRvc2F1cnVzLnRlY2gvY29pbmJhc2Utc2F5cy1hcHBsZS1ibG9ja2VkLWl0cy1sYXN0LWFwcC1yZWxlYXNlLW9uLW5mdHMtaW4td2FsbGV0LXJldXRlcnMtY29tL9IBAA?oc%3D5&gl=FR&hl=en-US&cm=2&pc=n&src=1",
                 urlToImage = "https://media.wired.com/photos/6495d5e893ba5cd8bbdc95af/191:100/w_1280,c_limit/The-EU-Rules-Phone-Batteries-Must-Be-Replaceable-Gear-2BE6PRN.jpg"
             ),
-            navigateUp = {/*TODO()*/ },
+            onBackClick = {/*TODO()*/ },
             event = {/*TODO()*/ },
         )
     }

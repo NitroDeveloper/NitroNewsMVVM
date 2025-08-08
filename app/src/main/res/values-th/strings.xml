@@ -12,4 +12,5 @@
     <string name="website_link_title">ลิงค์ไปยังเว็บไซต์</string>
     <string name="website_link_desc">คุณยืนยันที่จะลิงค์ไปยังเว็บไซต์ภายนอกแอปใช้หรือไม่?</string>
     <string name="cannot_open_browser">ไม่สามารถเปิดเบราเซอร์ภายนอกได้</string>
+    <string name="my_profile">โปรไฟล์ของฉัน</string>
 </resources>

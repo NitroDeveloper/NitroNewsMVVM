@@ -19,14 +19,16 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.nitro.infinite.nitronewsmvvm.domain.model.Article
 import com.nitro.infinite.nitronewsmvvm.presentation.components.UIEffectHandler
 import com.nitro.infinite.nitronewsmvvm.presentation.navigation.components.BottomNavigation
-import com.nitro.infinite.nitronewsmvvm.presentation.navigation.components.TopAppBarCustom
+import com.nitro.infinite.nitronewsmvvm.presentation.navigation.components.MainTopAppBar
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_bookmark.BookmarkScreen
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_bookmark.BookmarkViewModel
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_details.ArticleScreen
@@ -34,6 +36,10 @@ import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_details.Arti
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_list.ArticleListScreen
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_list.ArticleListViewModel
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.language.LanguageViewModel
+import com.nitro.infinite.nitronewsmvvm.presentation.screen.profile.ProfileScreen
+import com.nitro.infinite.nitronewsmvvm.presentation.util.NavArgs
+import com.nitro.infinite.nitronewsmvvm.presentation.util.navigateTo
+import com.nitro.infinite.nitronewsmvvm.presentation.util.navigateToTab
 import com.nitro.infinite.nitronewsmvvm.presentation.util.setLocale
 import kotlinx.coroutines.flow.merge
 
@@ -96,9 +102,10 @@ fun NavGraph() {
             modifier = Modifier.fillMaxSize(),
             topBar = {
                 if (isTopAndBottomBarVisible) {
-                    TopAppBarCustom(
+                    MainTopAppBar(
                         bottomNavItems[selectedItem].title,
                         currentLanguage = currentLanguage,
+                        onAvatarImgClick = { navController.navigateTo(Route.ProfileScreen.route) },
                         onLanguageSelected = languageViewModel::setLanguage
                     )
                 }
@@ -119,8 +126,8 @@ fun NavGraph() {
                         selectedItem = selectedItem,
                         onItemClick = { index ->
                             when (index) {
-                                0 -> navigateToTab(navController, Route.HomeScreen.route)
-                                1 -> navigateToTab(navController, Route.BookmarkScreen.route)
+                                0 -> navController.navigateToTab(Route.HomeScreen.route)
+                                1 -> navController.navigateToTab(Route.BookmarkScreen.route)
                             }
                         }
                     )
@@ -149,28 +156,37 @@ fun NavigationHost(
             ArticleListScreen(
                 state = state,
                 navigate = { article ->
-                    navigateToDetails(navController, article)
+                    navigateToArticleScreen(navController, article)
                 },
                 onValueChange = homeViewModel::onSearchTextChange,
                 onRefreshData = homeViewModel::onRefreshData,
             )
         }
-        composable(route = Route.DetailsScreen.route) {
-            navController.previousBackStackEntry?.savedStateHandle?.get<Article?>(Route.DetailsScreen.route)
-                ?.let { article ->
-                    val state by articleViewModel.state.collectAsStateWithLifecycle()
+        composable(
+            route = Route.ArticleScreen.route,
+            arguments = listOf(
+                navArgument(NavArgs.ARTICLE_ID) {
+                    type = NavType.StringType
+                }
+            )) { backStackEntry ->
 
-                    LaunchedEffect(article) {
-                        articleViewModel.checkIfBookmarked(article.url)
-                    }
+            val id = backStackEntry.arguments?.getString(NavArgs.ARTICLE_ID)
+            if (id != null) {
+                val state by articleViewModel.state.collectAsStateWithLifecycle()
 
+                LaunchedEffect(id) {
+                    articleViewModel.loadArticleById(id)
+                }
+
+                state.article?.let {
                     ArticleScreen(
                         state = state,
-                        article = article,
-                        navigateUp = { navController.navigateUp() },
+                        article = it,
+                        onBackClick = { navController.navigateUp() },
                         event = articleViewModel::onEvent,
                     )
                 }
+            }
         }
         composable(route = Route.BookmarkScreen.route) {
             val state by bookmarkViewModel.state.collectAsStateWithLifecycle()
@@ -178,26 +194,18 @@ fun NavigationHost(
             BookmarkScreen(
                 state = state,
                 navigate = { article ->
-                    navigateToDetails(navController, article)
+                    navigateToArticleScreen(navController, article)
                 },
+            )
+        }
+        composable(route = Route.ProfileScreen.route) {
+            ProfileScreen(
+                onBackClick = { navController.navigateUp() }
             )
         }
     }
 }
 
-private fun navigateToTab(navController: NavController, route: String) {
-    navController.navigate(route) {
-        navController.graph.startDestinationRoute?.let { screenRoute ->
-            popUpTo(screenRoute) {
-                saveState = true
-            }
-        }
-        launchSingleTop = true
-        restoreState = true
-    }
-}
-
-private fun navigateToDetails(navController: NavController, article: Article) {
-    navController.currentBackStackEntry?.savedStateHandle?.set(Route.DetailsScreen.route, article)
-    navController.navigate(route = Route.DetailsScreen.route)
+private fun navigateToArticleScreen(navController: NavController, article: Article) {
+    navController.navigateTo(Route.ArticleScreen.createRoute(articleId = article.publishedAt))
 }
