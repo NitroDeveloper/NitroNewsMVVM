@@ -80,10 +80,10 @@ fun ArticleTopBarPreview() {
     NitroNewsMVVMTheme(dynamicColor = false) {
         ArticleTopBar(
             isBookmarked = true,
-            onShareClick = {/*TODO()*/ },
-            onBookMarkClick = {/*TODO()*/ },
-            onBrowsingClick = {/*TODO()*/ },
-            onBackClick = {/*TODO()*/ },
+            onShareClick = {},
+            onBookMarkClick = {},
+            onBrowsingClick = {},
+            onBackClick = {},
         )
     }
 }
