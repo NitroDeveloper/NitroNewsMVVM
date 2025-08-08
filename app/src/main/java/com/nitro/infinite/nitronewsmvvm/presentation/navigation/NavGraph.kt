@@ -1,6 +1,11 @@
 package com.nitro.infinite.nitronewsmvvm.presentation.navigation
 
 import android.content.Context
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -26,9 +31,11 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.nitro.infinite.nitronewsmvvm.domain.model.Article
+import com.nitro.infinite.nitronewsmvvm.domain.model.Language
 import com.nitro.infinite.nitronewsmvvm.presentation.components.UIEffectHandler
 import com.nitro.infinite.nitronewsmvvm.presentation.navigation.components.BottomNavigation
 import com.nitro.infinite.nitronewsmvvm.presentation.navigation.components.MainTopAppBar
+import com.nitro.infinite.nitronewsmvvm.presentation.navigation.model.BottomNavigationItem
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_bookmark.BookmarkScreen
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_bookmark.BookmarkViewModel
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_details.ArticleScreen
@@ -100,27 +107,24 @@ fun NavGraph() {
     CompositionLocalProvider(LocalAppContext provides updatedContext) {
         Scaffold(
             modifier = Modifier.fillMaxSize(),
-            topBar = {
-                if (isTopAndBottomBarVisible) {
-                    MainTopAppBar(
-                        bottomNavItems[selectedItem].title,
-                        currentLanguage = currentLanguage,
-                        onAvatarImgClick = { navController.navigateTo(Route.ProfileScreen.route) },
-                        onLanguageSelected = languageViewModel::setLanguage
-                    )
-                }
-            },
             content = { paddingValues ->
                 NavigationHost(
                     navController = navController,
                     paddingValues = paddingValues,
+                    currentNavItem = bottomNavItems[selectedItem],
+                    currentLanguage = currentLanguage,
                     homeViewModel = homeViewModel,
                     articleViewModel = articleViewModel,
-                    bookmarkViewModel = bookmarkViewModel
+                    bookmarkViewModel = bookmarkViewModel,
+                    languageViewModel = languageViewModel,
                 )
             },
             bottomBar = {
-                if (isTopAndBottomBarVisible) {
+                AnimatedVisibility(
+                    visible = isTopAndBottomBarVisible,
+                    enter = fadeIn(animationSpec = tween(durationMillis = 600)),
+                    exit = fadeOut(animationSpec = tween(durationMillis = 600))
+                ) {
                     BottomNavigation(
                         items = bottomNavItems,
                         selectedItem = selectedItem,
@@ -141,9 +145,12 @@ fun NavGraph() {
 fun NavigationHost(
     navController: NavHostController,
     paddingValues: PaddingValues,
+    currentNavItem: BottomNavigationItem,
+    currentLanguage: Language,
     homeViewModel: ArticleListViewModel,
     articleViewModel: ArticleViewModel,
-    bookmarkViewModel: BookmarkViewModel
+    bookmarkViewModel: BookmarkViewModel,
+    languageViewModel: LanguageViewModel,
 ) {
     NavHost(
         navController = navController,
@@ -153,14 +160,40 @@ fun NavigationHost(
         composable(route = Route.HomeScreen.route) {
             val state by homeViewModel.state.collectAsStateWithLifecycle()
 
-            ArticleListScreen(
-                state = state,
-                navigate = { article ->
-                    navigateToArticleScreen(navController, article)
-                },
-                onValueChange = homeViewModel::onSearchTextChange,
-                onRefreshData = homeViewModel::onRefreshData,
-            )
+            TopAppBarScreen(
+                titleRes = currentNavItem.title,
+                navController = navController,
+                languageViewModel = languageViewModel,
+                currentLanguage = currentLanguage,
+            ) {
+                ArticleListScreen(
+                    state = state,
+                    navigate = { article ->
+                        navigateToArticleScreen(navController, article)
+                    },
+                    onValueChange = homeViewModel::onSearchTextChange,
+                    onRefreshData = homeViewModel::onRefreshData,
+                )
+            }
+
+        }
+        composable(route = Route.BookmarkScreen.route) {
+            val state by bookmarkViewModel.state.collectAsStateWithLifecycle()
+
+            TopAppBarScreen(
+                titleRes = currentNavItem.title,
+                navController = navController,
+                languageViewModel = languageViewModel,
+                currentLanguage = currentLanguage,
+            ) {
+                BookmarkScreen(
+                    state = state,
+                    navigate = { article ->
+                        navigateToArticleScreen(navController, article)
+                    },
+                )
+            }
+
         }
         composable(
             route = Route.ArticleScreen.route,
@@ -188,16 +221,6 @@ fun NavigationHost(
                 }
             }
         }
-        composable(route = Route.BookmarkScreen.route) {
-            val state by bookmarkViewModel.state.collectAsStateWithLifecycle()
-
-            BookmarkScreen(
-                state = state,
-                navigate = { article ->
-                    navigateToArticleScreen(navController, article)
-                },
-            )
-        }
         composable(route = Route.ProfileScreen.route) {
             ProfileScreen(
                 onBackClick = { navController.navigateUp() }
@@ -206,6 +229,29 @@ fun NavigationHost(
     }
 }
 
+@Composable
+fun TopAppBarScreen(
+    titleRes: Int,
+    currentLanguage: Language,
+    navController: NavController,
+    languageViewModel: LanguageViewModel,
+    content: @Composable () -> Unit
+) {
+    Column {
+        MainTopAppBar(
+            titleRes,
+            currentLanguage = currentLanguage,
+            onAvatarImgClick = { navigateToProfileScreen(navController) },
+            onLanguageSelected = languageViewModel::setLanguage
+        )
+        content()
+    }
+}
+
 private fun navigateToArticleScreen(navController: NavController, article: Article) {
     navController.navigateTo(Route.ArticleScreen.createRoute(articleId = article.publishedAt))
+}
+
+private fun navigateToProfileScreen(navController: NavController) {
+    navController.navigateTo(Route.ProfileScreen.route)
 }

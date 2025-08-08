@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -35,14 +34,13 @@ import com.nitro.infinite.nitronewsmvvm.presentation.util.stringResAppContext
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainTopAppBar(
-    title: Int,
+    titleRes: Int,
     currentLanguage: Language,
     onAvatarImgClick: () -> Unit,
     onLanguageSelected: (Language) -> Unit,
 ) {
     Box(
         modifier = Modifier
-            .statusBarsPadding()
             .fillMaxWidth()
             .height(64.dp),
         contentAlignment = Alignment.Center
@@ -76,7 +74,7 @@ fun MainTopAppBar(
                 Spacer(modifier = Modifier.width(12.dp))
 
                 Text(
-                    text = stringResAppContext(title),
+                    text = stringResAppContext(titleRes),
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold,
                 )

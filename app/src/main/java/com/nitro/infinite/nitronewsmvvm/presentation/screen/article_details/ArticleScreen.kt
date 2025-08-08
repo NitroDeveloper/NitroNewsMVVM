@@ -15,10 +15,10 @@ import coil3.compose.AsyncImage
 import com.nitro.infinite.nitronewsmvvm.R
 import com.nitro.infinite.nitronewsmvvm.domain.model.Article
 import com.nitro.infinite.nitronewsmvvm.domain.model.Source
-import com.nitro.infinite.nitronewsmvvm.presentation.util.stringResAppContext
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_details.components.ArticleHeader
 import com.nitro.infinite.nitronewsmvvm.presentation.screen.article_details.components.ArticleTopBar
 import com.nitro.infinite.nitronewsmvvm.presentation.theme.NitroNewsMVVMTheme
+import com.nitro.infinite.nitronewsmvvm.presentation.util.stringResAppContext
 
 @Composable
 fun ArticleScreen(
@@ -50,7 +50,7 @@ fun ArticleScreen(
                             desc = linkDesc,
                             submitText = linkSubmitText,
                             dismissText = linkDismissText,
-                            it
+                            url = it
                         )
                     )
                 }
