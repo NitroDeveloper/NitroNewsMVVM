@@ -5,9 +5,10 @@ import androidx.room.TypeConverter
 import com.nitro.infinite.nitronewsmvvm.domain.model.Source
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import org.threeten.bp.LocalDate
 
 @ProvidedTypeConverter
-class NewsTypeConvertor {
+class Convertors {
 
     @TypeConverter
     fun sourceToJson(source: Source): String {
@@ -17,6 +18,16 @@ class NewsTypeConvertor {
     @TypeConverter
     fun jsonToSource(json: String): Source {
         return Json.decodeFromString(json)
+    }
+
+    @TypeConverter
+    fun fromLocalDate(date: LocalDate?): String? {
+        return date?.toString()
+    }
+
+    @TypeConverter
+    fun toLocalDate(dateString: String?): LocalDate? {
+        return dateString?.let { LocalDate.parse(it) }
     }
 
 }

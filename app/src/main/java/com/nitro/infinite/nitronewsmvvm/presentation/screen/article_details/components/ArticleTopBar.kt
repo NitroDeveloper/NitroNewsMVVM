@@ -1,6 +1,5 @@
 package com.nitro.infinite.nitronewsmvvm.presentation.screen.article_details.components
 
-import android.content.res.Configuration.UI_MODE_NIGHT_YES
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
@@ -74,10 +73,10 @@ fun ArticleTopBar(
     )
 }
 
-@Preview(showBackground = true, uiMode = UI_MODE_NIGHT_YES)
+@Preview(showBackground = true)
 @Composable
 fun ArticleTopBarPreview() {
-    NitroNewsMVVMTheme(dynamicColor = false) {
+    NitroNewsMVVMTheme {
         ArticleTopBar(
             isBookmarked = true,
             onShareClick = {},

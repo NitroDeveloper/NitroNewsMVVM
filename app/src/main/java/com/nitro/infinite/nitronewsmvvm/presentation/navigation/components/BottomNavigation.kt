@@ -1,8 +1,6 @@
 package com.nitro.infinite.nitronewsmvvm.presentation.navigation.components
 
 import android.content.res.Configuration.UI_MODE_NIGHT_YES
-import androidx.annotation.DrawableRes
-import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -23,10 +21,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.nitro.infinite.nitronewsmvvm.R
 import com.nitro.infinite.nitronewsmvvm.presentation.navigation.model.BottomNavigationItem
-import com.nitro.infinite.nitronewsmvvm.presentation.util.stringResAppContext
 import com.nitro.infinite.nitronewsmvvm.presentation.theme.NitroNewsMVVMTheme
 import com.nitro.infinite.nitronewsmvvm.presentation.util.Dimens.ExtraSmallPadding2
 import com.nitro.infinite.nitronewsmvvm.presentation.util.Dimens.IconSize
+import com.nitro.infinite.nitronewsmvvm.presentation.util.stringResAppContext
 
 @Composable
 fun BottomNavigation(
@@ -72,7 +70,7 @@ fun BottomNavigation(
 @Preview(uiMode = UI_MODE_NIGHT_YES)
 @Composable
 fun NewsBottomNavigationPreview() {
-    NitroNewsMVVMTheme(dynamicColor = false) {
+    NitroNewsMVVMTheme {
         BottomNavigation(
             items = listOf(
                 BottomNavigationItem(

@@ -13,4 +13,13 @@
     <string name="website_link_desc">คุณยืนยันที่จะลิงค์ไปยังเว็บไซต์ภายนอกแอปใช้หรือไม่?</string>
     <string name="cannot_open_browser">ไม่สามารถเปิดเบราเซอร์ภายนอกได้</string>
     <string name="my_profile">โปรไฟล์ของฉัน</string>
+    <string name="hello_prefix">สวัสดี,&#160;</string>
+    <string name="select_image">เลือกรูปภาพ</string>
+    <string name="select_image_from">เลือกรูปภาพจาก</string>
+    <string name="camera">กล้องถ่ายรูป</string>
+    <string name="gallery">อัลบั้มรูป</string>
+    <string name="firstname">ชื่อจริง</string>
+    <string name="surname">นามสกุล</string>
+    <string name="select_birthday">เลือกวันเกิด</string>
+    <string name="update_profile">แก้ไขโปรไฟล์</string>
 </resources>

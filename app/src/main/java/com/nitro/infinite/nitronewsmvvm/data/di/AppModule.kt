@@ -7,7 +7,8 @@ import com.nitro.infinite.nitronewsmvvm.data.local.CachedArticleDao
 import com.nitro.infinite.nitronewsmvvm.data.local.LanguageDataStore
 import com.nitro.infinite.nitronewsmvvm.data.local.BookmarkedDao
 import com.nitro.infinite.nitronewsmvvm.data.local.NewsDatabase
-import com.nitro.infinite.nitronewsmvvm.data.local.NewsTypeConvertor
+import com.nitro.infinite.nitronewsmvvm.data.local.Convertors
+import com.nitro.infinite.nitronewsmvvm.data.local.ProfileDao
 import com.nitro.infinite.nitronewsmvvm.data.repository.RemoteNewsRepositoryImpl
 import com.nitro.infinite.nitronewsmvvm.data.repository.ArticleCacheRepositoryImpl
 import com.nitro.infinite.nitronewsmvvm.data.repository.LanguageRepositoryImpl
@@ -63,7 +64,7 @@ object AppModule {
             context = application,
             klass = NewsDatabase::class.java,
             name = DATABASE_NAME
-        ).addTypeConverter(NewsTypeConvertor())
+        ).addTypeConverter(Convertors())
             .fallbackToDestructiveMigration(false)
             .build()
     }
@@ -84,6 +85,10 @@ object AppModule {
     @Provides
     @Singleton
     fun provideArticleDao(newsDatabase: NewsDatabase): CachedArticleDao = newsDatabase.cachedArticleDao
+
+    @Provides
+    @Singleton
+    fun provideProfileDao(newsDatabase: NewsDatabase): ProfileDao = newsDatabase.profileDao
 
     //// Dao ////
 
